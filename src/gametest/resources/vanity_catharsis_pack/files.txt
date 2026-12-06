@@ -1,0 +1,6 @@
+assets/skyblock/catharsis/armors/vanity_cat_chestplate.json
+assets/skyblock/catharsis/armors/vanity_cat_helmet.json
+assets/vanity_cat/armors/hat.geo.json
+assets/vanity_cat/textures/entity/equipment/humanoid/cat.png
+assets/vanity_cat/textures/entity/equipment/humanoid/hat.png
+pack.mcmeta

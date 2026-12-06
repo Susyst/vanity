@@ -73,6 +73,7 @@ public final class VanityCosmetics {
 			data.items[i].clear();
 			data.designs[i] = NO_DESIGN;
 			data.armor[i] = ItemStack.EMPTY;
+			data.shown[i] = null;
 			data.opacity[i] = 1.0F;
 			data.glow[i] = 0.0F;
 			data.trimGlow[i] = 0.0F;
@@ -133,6 +134,7 @@ public final class VanityCosmetics {
 
 		if (settings.invisible) {
 			hideRealArmor(slot, state);
+			data.shown[i] = ItemStack.EMPTY;
 			return;
 		}
 
@@ -158,6 +160,7 @@ public final class VanityCosmetics {
 			state.headItem.clear();
 			state.wornHeadType = skull.getType();
 			state.wornHeadProfile = look.get(DataComponents.PROFILE);
+			data.shown[i] = look;
 			return;
 		}
 
@@ -167,6 +170,7 @@ public final class VanityCosmetics {
 
 			// Swap the armor the game draws: wearing diamond, shown as netherite.
 			setEquipment(slot, state, styled(look, equipment(slot, state), settings));
+			data.shown[i] = equipment(slot, state);
 
 			if (slot == CosmeticSlot.HEAD) {
 				state.headItem.clear();
@@ -184,6 +188,7 @@ public final class VanityCosmetics {
 
 		if (data.active[i] && settings.hideArmor) {
 			hideRealArmor(slot, state);
+			data.shown[i] = ItemStack.EMPTY;
 		}
 	}
 

@@ -1,5 +1,6 @@
 package dev.susyst.vanity.render;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,6 +24,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.equipment.EquipmentAsset;
@@ -99,14 +101,36 @@ public final class VanityLayer extends RenderLayer<AvatarRenderState, PlayerMode
 	private void submitArmor(CosmeticSlot slot, VanityRenderData data, PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, AvatarRenderState state) {
 		int i = slot.ordinal();
 		ItemStack stack = data.armor[i];
-		Equippable equippable = PackArmor.equippable(stack, stack.get(DataComponents.EQUIPPABLE));
-		if (equippable == null || equippable.assetId().isEmpty()) return;
-
-		ResourceKey<EquipmentAsset> asset = equippable.assetId().get();
 		EquipmentClientInfo.LayerType layerType = layerType(slot);
-		List<EquipmentClientInfo.Layer> layers = this.equipmentAssets.get(asset).getLayers(layerType);
-		PlayerModel model = this.armorModels.get(slot.equipmentSlot);
 		int dye = DyedItemColor.getOrDefault(stack, 0);
+
+		// The textures to redraw, with their colors: Catharsis's (FurfSky Reborn) if it textures this piece,
+		// otherwise the armor's own layers
+		List<Identifier> textures = new ArrayList<>();
+		List<Integer> colors = new ArrayList<>();
+		CatharsisCompat.Layers catharsis = CatharsisCompat.layers(state, slot.equipmentSlot);
+
+		if (catharsis == CatharsisCompat.MODEL) {
+			return; // a 3D model Catharsis draws itself
+		} else if (catharsis != null) {
+			for (int k = 0; k < catharsis.textures().length; k++) {
+				textures.add(catharsis.textures()[k]);
+				colors.add(ARGB.opaque(catharsis.colors()[k]));
+			}
+			CatharsisCompat.drawn++;
+		} else {
+			Equippable equippable = PackArmor.equippable(stack, stack.get(DataComponents.EQUIPPABLE));
+			if (equippable == null || equippable.assetId().isEmpty()) return;
+
+			for (EquipmentClientInfo.Layer layer : this.equipmentAssets.get(equippable.assetId().get()).getLayers(layerType)) {
+				int color = layerColor(layer, dye);
+				if (color == 0) continue;
+				textures.add(layer.getTextureLocation(layerType));
+				colors.add(color);
+			}
+		}
+
+		PlayerModel model = this.armorModels.get(slot.equipmentSlot);
 		ArmorTrim trim = stack.get(DataComponents.TRIM);
 		float opacity = data.opacity[i];
 		float glow = data.glow[i];
@@ -114,22 +138,18 @@ public final class VanityLayer extends RenderLayer<AvatarRenderState, PlayerMode
 		boolean glowing = glow > 0.005F;
 
 		if (seeThrough) {
-			for (EquipmentClientInfo.Layer layer : layers) {
-				int color = layerColor(layer, dye);
-				if (color == 0) continue;
-				RenderType type = VanityRenderTypes.armorTranslucent(layer.getTextureLocation(layerType));
-				collector.order(ARMOR_ORDER).submitModel(model, state, poseStack, type, lightCoords, OverlayTexture.NO_OVERLAY, withAlpha(color, opacity), (UvMapping) null, state.outlineColor);
+			for (int k = 0; k < textures.size(); k++) {
+				RenderType type = VanityRenderTypes.armorTranslucent(textures.get(k));
+				collector.order(ARMOR_ORDER).submitModel(model, state, poseStack, type, lightCoords, OverlayTexture.NO_OVERLAY, withAlpha(colors.get(k), opacity), (UvMapping) null, state.outlineColor);
 			}
 		}
 
 		int tint = data.glowTint[i];
 
 		if (glowing) {
-			for (EquipmentClientInfo.Layer layer : layers) {
-				int color = layerColor(layer, dye);
-				if (color == 0) continue;
-				if (tint >= 0) color = tint;
-				RenderType type = VanityRenderTypes.armorGlow(layer.getTextureLocation(layerType));
+			for (int k = 0; k < textures.size(); k++) {
+				int color = tint >= 0 ? tint : colors.get(k);
+				RenderType type = VanityRenderTypes.armorGlow(textures.get(k));
 				collector.order(GLOW_ORDER).submitModel(model, state, poseStack, type, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, withAlpha(color, glow * opacity), (UvMapping) null, 0);
 			}
 		}

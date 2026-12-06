@@ -105,6 +105,21 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y xvfb mesa-vulkan-drivers libgl1-mesa-dri
 
+      # Catharsis is the mod FurfSky Reborn's modern pack runs on. With it in the mods folder the test also checks
+      # that Vanity looks work alongside it; without it (download failed) that part is skipped.
+      - name: install Catharsis for the compatibility test
+        continue-on-error: true
+        run: |
+          mkdir -p build/run/clientGameTest/mods
+          for project in catharsis fabric-language-kotlin; do
+            url=$(curl -fsS -G "https://api.modrinth.com/v2/project/$project/version" \
+              --data-urlencode 'game_versions=["26.3"]' --data-urlencode 'loaders=["fabric"]' \
+              | jq -r '[.[] | select(.version_type != "alpha")][0] | .version_number + " " + ((.files | map(select(.primary)) + .files)[0].url)')
+            echo "$project: $url"
+            curl -fsSL -o "build/run/clientGameTest/mods/$project.jar" "${url#* }"
+          done
+          ls -la build/run/clientGameTest/mods
+
       - name: run client game test
         id: test
         continue-on-error: true

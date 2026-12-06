@@ -23,6 +23,8 @@ public final class VanityRenderData {
 	public final float[] trimGlow = new float[CosmeticSlot.values().length];
 	/** RGB color the glow is tinted with right now (rainbow glow), or -1 for the armor's own colors. */
 	public final int[] glowTint = new int[CosmeticSlot.values().length];
+	/** What Vanity shows in each slot instead of the real item (EMPTY when hidden), or null for the real item. */
+	public final ItemStack[] shown = new ItemStack[CosmeticSlot.values().length];
 	/** The custom armor shown in each slot (for its glow), or null. */
 	public final CustomArmors.Armor[] custom = new CustomArmors.Armor[CosmeticSlot.values().length];
 
@@ -41,6 +43,7 @@ public final class VanityRenderData {
 		Arrays.fill(this.active, false);
 		Arrays.fill(this.designs, new TrimLayer[0]);
 		Arrays.fill(this.armor, ItemStack.EMPTY);
+		Arrays.fill(this.shown, null);
 		Arrays.fill(this.opacity, 1.0F);
 		Arrays.fill(this.glow, 0.0F);
 		Arrays.fill(this.trimGlow, 0.0F);

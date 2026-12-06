@@ -47,6 +47,8 @@ import dev.susyst.vanity.config.TrailStyle;
 import net.minecraft.world.InteractionHand;
 import dev.susyst.vanity.render.CustomArmors;
 import dev.susyst.vanity.render.PackArmor;
+import dev.susyst.vanity.render.CatharsisCompat;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.equipment.EquipmentAsset;
@@ -188,6 +190,7 @@ public class VanityClientGameTest implements FabricClientGameTest {
 			testCombatEffects(context, singleplayer);
 			testSwingAndAbilities(context, singleplayer);
 			testPackArmor(context, singleplayer);
+			testCatharsisCompat(context, singleplayer);
 			testAutoOutfit(context);
 		}
 	}
@@ -1538,6 +1541,92 @@ public class VanityClientGameTest implements FabricClientGameTest {
 			for (int i = 0; i < icons.length; i++) player.getInventory().setItem(9 + i, ItemStack.EMPTY);
 		});
 		singleplayer.getServer().runCommand("kill @e[type=minecraft:armor_stand]");
+	}
+
+	/**
+	 * With Catharsis (FurfSky Reborn's mod) installed: its armor textures and 3D helmets follow Vanity looks. A look
+	 * shows instead of the real piece's Catharsis texture, a hidden helmet hides its 3D model, a SkyBlock look gets
+	 * its Catharsis texture, and see-through armor is drawn with Catharsis's texture. Skipped without Catharsis.
+	 */
+	private static void testCatharsisCompat(ClientGameTestContext context, TestSingleplayerContext singleplayer) {
+		if (!FabricLoader.getInstance().isModLoaded("catharsis")) {
+			System.out.println("[vanity-test] Catharsis isn't installed, skipping the Catharsis test");
+			return;
+		}
+
+		String pack = "vanity_catharsis_pack";
+		enablePack(context, pack, packFiles(pack));
+		context.runOnClient(client -> check(CatharsisCompat.active(), "Vanity should hook into Catharsis"));
+
+		ItemStack chest = packPiece(Items.LEATHER_CHESTPLATE, -1, "Cat Chestplate", "VANITY_CAT_CHESTPLATE");
+		ItemStack helmet = packPiece(Items.PLAYER_HEAD, -1, "Cat Helmet", "VANITY_CAT_HELMET");
+		ItemStack iron = new ItemStack(Items.IRON_CHESTPLATE);
+
+		context.runOnClient(client -> {
+			for (CosmeticSlot slot : CosmeticSlot.values()) {
+				set(VanityClient.config().get(slot), "", FitMode.STRETCH);
+				VanityClient.config().get(slot).resetArmorStyle();
+				VanityClient.config().get(slot).invisible = false;
+				VanityClient.config().get(slot).rune.enabled = false;
+			}
+			faceForward(client);
+		});
+		singleplayer.getServer().runCommand("kill @e[type=minecraft:armor_stand]");
+		wearPieces(context, singleplayer, helmet, chest, ItemStack.EMPTY, ItemStack.EMPTY);
+		setCamera(context, CameraType.THIRD_PERSON_FRONT);
+		cleanView(context);
+		context.waitTicks(5);
+		context.takeScreenshot("40a_catharsis_real_armor");
+
+		// Looks: diamond instead of the Catharsis chestplate, and the 3D helmet hidden
+		context.runOnClient(client -> {
+			set(VanityClient.config().get(CosmeticSlot.CHEST), "minecraft:diamond_chestplate", FitMode.STRETCH);
+			VanityClient.config().get(CosmeticSlot.HEAD).invisible = true;
+			CatharsisCompat.refreshes = 0;
+		});
+		context.waitTicks(5);
+		context.runOnClient(client -> {
+			check(CatharsisCompat.refreshes > 0, "Catharsis's armor should be redone for Vanity looks");
+			check(CatharsisCompat.lastShown[CosmeticSlot.CHEST.ordinal()].equals("none"), "A diamond look should replace the Catharsis texture, got " + CatharsisCompat.lastShown[CosmeticSlot.CHEST.ordinal()]);
+			check(CatharsisCompat.lastShown[CosmeticSlot.HEAD.ordinal()].equals("none"), "A hidden helmet should hide its 3D model, got " + CatharsisCompat.lastShown[CosmeticSlot.HEAD.ordinal()]);
+		});
+		context.takeScreenshot("40b_catharsis_diamond_look_hidden_helmet");
+
+		// A SkyBlock look on plain iron: the look gets its Catharsis texture, the helmet look its 3D model
+		wearPieces(context, singleplayer, ItemStack.EMPTY, iron, ItemStack.EMPTY, ItemStack.EMPTY);
+		context.runOnClient(client -> {
+			set(VanityClient.config().get(CosmeticSlot.CHEST), "sb:vanity_cat_chestplate", FitMode.STRETCH);
+			VanityClient.config().get(CosmeticSlot.CHEST).onlyWhenWorn = true;
+			VanityClient.config().get(CosmeticSlot.HEAD).invisible = false;
+			set(VanityClient.config().get(CosmeticSlot.HEAD), "sb:vanity_cat_helmet", FitMode.STRETCH);
+			VanityClient.config().get(CosmeticSlot.HEAD).onlyWhenWorn = false;
+		});
+		context.waitTicks(5);
+		context.runOnClient(client -> {
+			check(CatharsisCompat.lastShown[CosmeticSlot.CHEST.ordinal()].equals("texture"), "A SkyBlock look should get its Catharsis texture, got " + CatharsisCompat.lastShown[CosmeticSlot.CHEST.ordinal()]);
+			check(CatharsisCompat.lastShown[CosmeticSlot.HEAD.ordinal()].equals("model"), "A SkyBlock helmet look should get its 3D model, got " + CatharsisCompat.lastShown[CosmeticSlot.HEAD.ordinal()]);
+		});
+		context.takeScreenshot("40c_catharsis_skyblock_looks");
+
+		// See-through: Vanity redraws the piece with Catharsis's texture
+		wearPieces(context, singleplayer, ItemStack.EMPTY, chest, ItemStack.EMPTY, ItemStack.EMPTY);
+		context.runOnClient(client -> {
+			set(VanityClient.config().get(CosmeticSlot.CHEST), "", FitMode.STRETCH);
+			set(VanityClient.config().get(CosmeticSlot.HEAD), "", FitMode.STRETCH);
+			VanityClient.config().get(CosmeticSlot.CHEST).opacity = 0.45F;
+			CatharsisCompat.drawn = 0;
+		});
+		context.waitTicks(5);
+		context.runOnClient(client -> check(CatharsisCompat.drawn > 0, "See-through armor should be drawn with Catharsis's texture"));
+		context.takeScreenshot("40d_catharsis_see_through");
+
+		context.runOnClient(client -> {
+			for (CosmeticSlot slot : CosmeticSlot.values()) {
+				set(VanityClient.config().get(slot), "", FitMode.STRETCH);
+				VanityClient.config().get(slot).resetArmorStyle();
+			}
+		});
+		wearPieces(context, singleplayer, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY);
 	}
 
 	/** Hides the HUD, chat and toasts so the player is clearly visible in screenshots. */
