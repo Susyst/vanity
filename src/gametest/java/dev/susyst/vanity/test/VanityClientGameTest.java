@@ -1529,6 +1529,7 @@ public class VanityClientGameTest implements FabricClientGameTest {
 		context.waitFor(client -> ItemStack.isSameItemSameComponents(client.player.getInventory().getItem(9 + icons.length - 1), plain)
 				&& ItemStack.isSameItemSameComponents(client.player.getInventory().getItem(9), chest));
 		context.setScreen(() -> new InventoryScreen(Minecraft.getInstance().player));
+		context.getInput().setCursorPos(1, 1);
 		context.waitTicks(10);
 		context.takeScreenshot("39e_pack_icons_inventory");
 		context.setScreen(() -> null);
