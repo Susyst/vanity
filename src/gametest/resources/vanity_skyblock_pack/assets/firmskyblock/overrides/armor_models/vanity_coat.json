@@ -1,0 +1,14 @@
+{
+ "item_ids": [
+  "VANITY_COAT"
+ ],
+ "model": "vanity_test:vanity_coat/vanity_coat",
+ "overrides": [
+  {
+   "predicate": {
+    "firmament:item": "minecraft:leather_chestplate"
+   },
+   "model": "vanity_test:vanity_coat/vanity_coat_dyed"
+  }
+ ]
+}

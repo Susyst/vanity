@@ -6,9 +6,11 @@
 		"AbstractContainerScreenAccessor",
 		"AvatarRendererMixin",
 		"EquipmentAssetManagerMixin",
+		"EquipmentLayerMixin",
 		"FirstPersonHandsAndItemsMixin",
 		"GuiGraphicsExtractorMixin",
 		"HudMixin",
+		"HumanoidArmorLayerMixin",
 		"LivingEntitySwingMixin",
 		"RenderTypeAccessor"
 	],

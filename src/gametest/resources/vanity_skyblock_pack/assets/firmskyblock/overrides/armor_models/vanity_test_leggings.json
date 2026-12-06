@@ -1,0 +1,18 @@
+{
+ "item_ids": [
+  "VANITY_TEST_LEGGINGS"
+ ],
+ "model": "vanity_test:vanity_test_armor/vt_dyed",
+ "overrides": [
+  {
+   "predicate": {
+    "firmament:component": {
+     "component": "minecraft:dyed_color",
+     "path": [],
+     "int": 15162428
+    }
+   },
+   "model": "vanity_test:vanity_test_armor/vt"
+  }
+ ]
+}

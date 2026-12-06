@@ -99,7 +99,7 @@ public final class VanityLayer extends RenderLayer<AvatarRenderState, PlayerMode
 	private void submitArmor(CosmeticSlot slot, VanityRenderData data, PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, AvatarRenderState state) {
 		int i = slot.ordinal();
 		ItemStack stack = data.armor[i];
-		Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
+		Equippable equippable = PackArmor.equippable(stack, stack.get(DataComponents.EQUIPPABLE));
 		if (equippable == null || equippable.assetId().isEmpty()) return;
 
 		ResourceKey<EquipmentAsset> asset = equippable.assetId().get();

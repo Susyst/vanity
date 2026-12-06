@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "vanity_test:vanity_test_armor/vt_layer_1"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "vanity_test:vanity_test_armor/vt_layer_2"
+   }
+  ]
+ }
+}

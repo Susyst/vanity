@@ -46,6 +46,11 @@ import dev.susyst.vanity.config.SwingShape;
 import dev.susyst.vanity.config.TrailStyle;
 import net.minecraft.world.InteractionHand;
 import dev.susyst.vanity.render.CustomArmors;
+import dev.susyst.vanity.render.PackArmor;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.Item;
 import net.minecraft.client.resources.model.EquipmentAssetManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
@@ -182,6 +187,7 @@ public class VanityClientGameTest implements FabricClientGameTest {
 			testCustomArmors(context, singleplayer);
 			testCombatEffects(context, singleplayer);
 			testSwingAndAbilities(context, singleplayer);
+			testPackArmor(context, singleplayer);
 			testAutoOutfit(context);
 		}
 	}
@@ -1351,13 +1357,27 @@ public class VanityClientGameTest implements FabricClientGameTest {
 
 	/** Installs a real texture pack into the resourcepacks folder, turns it on and reloads resources (like F3+T). */
 	private static void enableTestTexturePack(ClientGameTestContext context) {
-		context.runOnClient(client -> {
-			Path packDir = client.gameDirectory.toPath().resolve("resourcepacks").resolve(PACK);
+		enablePack(context, PACK, List.of(PACK_FILES));
+	}
 
-			for (String file : PACK_FILES) {
+	/** The files of a test pack, listed in its files.txt. */
+	private static List<String> packFiles(String pack) {
+		try (InputStream in = VanityClientGameTest.class.getResourceAsStream("/" + pack + "/files.txt")) {
+			if (in == null) throw new AssertionError("Missing " + pack + "/files.txt");
+			return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().filter(line -> !line.isBlank()).toList();
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+	}
+
+	private static void enablePack(ClientGameTestContext context, String pack, List<String> files) {
+		context.runOnClient(client -> {
+			Path packDir = client.gameDirectory.toPath().resolve("resourcepacks").resolve(pack);
+
+			for (String file : files) {
 				Path target = packDir.resolve(file);
 
-				try (InputStream in = VanityClientGameTest.class.getResourceAsStream("/" + PACK + "/" + file)) {
+				try (InputStream in = VanityClientGameTest.class.getResourceAsStream("/" + pack + "/" + file)) {
 					if (in == null) throw new AssertionError("Missing test pack file " + file);
 					Files.createDirectories(target.getParent());
 					Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
@@ -1369,18 +1389,154 @@ public class VanityClientGameTest implements FabricClientGameTest {
 			PackRepository packs = client.getResourcePackRepository();
 			packs.reload();
 
-			if (!packs.addPack("file/" + PACK)) {
-				throw new AssertionError("Test pack was not found. Available packs: " + packs.getAvailableIds());
+			if (!packs.addPack("file/" + pack)) {
+				throw new AssertionError("Test pack " + pack + " was not found. Available packs: " + packs.getAvailableIds());
 			}
 		});
 
 		CompletableFuture<Void> reload = context.computeOnClient(Minecraft::reloadResourcePacks);
 		context.waitFor(client -> reload.isDone() && client.gui.overlay() == null, 20 * 120);
 		context.runOnClient(client -> {
-			if (!client.getResourcePackRepository().getSelectedIds().contains("file/" + PACK)) {
-				throw new AssertionError("Test pack is not active after reload");
+			if (!client.getResourcePackRepository().getSelectedIds().contains("file/" + pack)) {
+				throw new AssertionError("Test pack " + pack + " is not active after reload");
 			}
 		});
+	}
+
+	/** A SkyBlock item as Hypixel sends it on modern versions: SkyBlock id in custom_data, optional dye. */
+	private static ItemStack packPiece(Item item, int color, String name, String id) {
+		ItemStack stack = new ItemStack(item);
+		if (color >= 0) stack.set(DataComponents.DYED_COLOR, new DyedItemColor(color));
+		stack.set(DataComponents.CUSTOM_NAME, Component.literal(name));
+		CompoundTag tag = new CompoundTag();
+		tag.putString("id", id);
+		stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+		return stack;
+	}
+
+	private static void wearPieces(ClientGameTestContext context, TestSingleplayerContext singleplayer, ItemStack head, ItemStack chest, ItemStack legs, ItemStack feet) {
+		singleplayer.getServer().runOnServer(server -> {
+			var player = singleplayer.getConnection().getServerPlayer();
+			player.setItemSlot(EquipmentSlot.HEAD, head.copy());
+			player.setItemSlot(EquipmentSlot.CHEST, chest.copy());
+			player.setItemSlot(EquipmentSlot.LEGS, legs.copy());
+			player.setItemSlot(EquipmentSlot.FEET, feet.copy());
+		});
+		context.waitFor(client -> ItemStack.isSameItemSameComponents(client.player.getItemBySlot(EquipmentSlot.HEAD), head)
+				&& ItemStack.isSameItemSameComponents(client.player.getItemBySlot(EquipmentSlot.CHEST), chest)
+				&& ItemStack.isSameItemSameComponents(client.player.getItemBySlot(EquipmentSlot.LEGS), legs)
+				&& ItemStack.isSameItemSameComponents(client.player.getItemBySlot(EquipmentSlot.FEET), feet));
+	}
+
+	private static String assetOf(ItemStack stack) {
+		ResourceKey<EquipmentAsset> asset = PackArmor.asset(stack);
+		return asset == null ? "none" : asset.identifier().toString();
+	}
+
+	/**
+	 * A converted 1.8 SkyBlock armor pack (tools/convert_cit_armor.py): icons through vanilla item model definitions,
+	 * worn armor through Firmament-format armor_models files that Vanity reads. Default-colored pieces use the
+	 * full-color textures, dyed ones the dyeable textures, on the player and on an armor stand.
+	 */
+	private static void testPackArmor(ClientGameTestContext context, TestSingleplayerContext singleplayer) {
+		String pack = "vanity_skyblock_pack";
+		enablePack(context, pack, packFiles(pack));
+
+		ItemStack chest = packPiece(Items.LEATHER_CHESTPLATE, 0xE7413C, "Test Chestplate", "VANITY_TEST_CHESTPLATE");
+		ItemStack legs = packPiece(Items.LEATHER_LEGGINGS, 0xE75C3C, "Test Leggings", "VANITY_TEST_LEGGINGS");
+		ItemStack boots = packPiece(Items.LEATHER_BOOTS, 0xE76E3C, "Test Boots", "VANITY_TEST_BOOTS");
+		ItemStack chestDyed = packPiece(Items.LEATHER_CHESTPLATE, 0x3366FF, "Test Chestplate", "VANITY_TEST_CHESTPLATE");
+		ItemStack legsDyed = packPiece(Items.LEATHER_LEGGINGS, 0x3366FF, "Test Leggings", "VANITY_TEST_LEGGINGS");
+		ItemStack bootsDyed = packPiece(Items.LEATHER_BOOTS, 0x3366FF, "Test Boots", "VANITY_TEST_BOOTS");
+		ItemStack helmet = packPiece(Items.LEATHER_HELMET, 0xFFAA00, "Layered Helmet", "VANITY_LAYERED_HELMET");
+		ItemStack shinyHelmet = packPiece(Items.LEATHER_HELMET, 0xFFAA00, "Shiny Layered Helmet", "VANITY_LAYERED_HELMET");
+		ItemStack coat = packPiece(Items.CHAINMAIL_CHESTPLATE, -1, "Test Coat", "VANITY_COAT");
+		ItemStack coatDyed = packPiece(Items.LEATHER_CHESTPLATE, 0x33CC55, "Test Coat", "VANITY_COAT");
+		ItemStack plain = new ItemStack(Items.LEATHER_CHESTPLATE);
+
+		context.runOnClient(client -> {
+			check(PackArmor.count() >= 5, "The pack's armor_models files should load, got " + PackArmor.count());
+			check(assetOf(chest).equals("vanity_test:vanity_test_armor/vt"), "Default-colored chestplate should use the full-color armor, got " + assetOf(chest));
+			check(assetOf(legs).equals("vanity_test:vanity_test_armor/vt"), "Default-colored leggings should use the full-color armor, got " + assetOf(legs));
+			check(assetOf(chestDyed).equals("vanity_test:vanity_test_armor/vt_dyed"), "Dyed chestplate should use the dyeable armor, got " + assetOf(chestDyed));
+			check(assetOf(coat).equals("vanity_test:vanity_coat/vanity_coat"), "Chainmail coat should use its own armor, got " + assetOf(coat));
+			check(assetOf(coatDyed).equals("vanity_test:vanity_coat/vanity_coat_dyed"), "A leather (dyed) coat should use the dyeable coat, got " + assetOf(coatDyed));
+			check(assetOf(shinyHelmet).equals("vanity_test:vanity_test_armor/vt"), "A name override should pick its own armor, got " + assetOf(shinyHelmet));
+			check(assetOf(plain).equals("none"), "Plain leather armor keeps vanilla textures, got " + assetOf(plain));
+
+			for (String id : new String[] {"vanity_test:vanity_test_armor/vt", "vanity_test:vanity_test_armor/vt_dyed", "vanity_test:vanity_coat/vanity_coat"}) {
+				ResourceKey<EquipmentAsset> key = ResourceKey.create(net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID, Identifier.parse(id));
+				EquipmentClientInfo info = VanityClient.equipmentAssets().get(key);
+				check(info != EquipmentAssetManager.MISSING, "Armor asset " + id + " should load from the pack");
+				for (EquipmentClientInfo.Layer layer : info.getLayers(EquipmentClientInfo.LayerType.HUMANOID)) {
+					Identifier texture = layer.getTextureLocation(EquipmentClientInfo.LayerType.HUMANOID);
+					check(client.getResourceManager().getResource(texture).isPresent(), "Armor texture " + texture + " should be in the pack");
+				}
+			}
+
+			// 1.8-style "layers" with a tint and an _overlay suffix
+			ResourceKey<EquipmentAsset> layered = PackArmor.asset(helmet);
+			check(layered != null && layered.identifier().getNamespace().equals("vanity"), "Layered helmet should get a layers asset, got " + layered);
+			List<EquipmentClientInfo.Layer> layers = VanityClient.equipmentAssets().get(layered).getLayers(EquipmentClientInfo.LayerType.HUMANOID);
+			check(layers.size() == 2 && layers.get(0).dyeable().isPresent() && layers.get(1).dyeable().isEmpty(), "Layered helmet should have a tinted layer and an overlay, got " + layers);
+			Identifier base = layers.get(0).getTextureLocation(EquipmentClientInfo.LayerType.HUMANOID);
+			Identifier overlay = layers.get(1).getTextureLocation(EquipmentClientInfo.LayerType.HUMANOID);
+			check(base.toString().equals("vanity_test:textures/models/armor/layered_layer_1.png"), "Tinted layer texture path, got " + base);
+			check(overlay.toString().equals("vanity_test:textures/models/armor/layered_layer_1_overlay.png"), "Overlay layer texture path, got " + overlay);
+			check(client.getResourceManager().getResource(base).isPresent() && client.getResourceManager().getResource(overlay).isPresent(), "Layer textures should be in the pack");
+
+			for (CosmeticSlot slot : CosmeticSlot.values()) {
+				set(VanityClient.config().get(slot), "", FitMode.STRETCH);
+				VanityClient.config().get(slot).rune.enabled = false;
+			}
+			faceForward(client);
+		});
+
+		singleplayer.getServer().runCommand("kill @e[type=minecraft:armor_stand]");
+		singleplayer.getServer().runCommand("execute at @p run summon minecraft:armor_stand ^1.5 ^ ^0.8 {Rotation:[0f,0f],NoGravity:1b,ShowArms:1b}");
+		singleplayer.getServer().runCommand("item replace entity @e[type=minecraft:armor_stand] armor.chest with minecraft:chainmail_chestplate[minecraft:custom_data={id:\"VANITY_COAT\"}]");
+		wearPieces(context, singleplayer, helmet, chest, legs, boots);
+		setCamera(context, CameraType.THIRD_PERSON_FRONT);
+		cleanView(context);
+		context.runOnClient(client -> PackArmor.applied = 0);
+		context.waitTicks(5);
+		context.runOnClient(client -> check(PackArmor.applied > 0, "Worn pack armor should be drawn with the pack's asset"));
+		context.takeScreenshot("39a_pack_armor_default_colors");
+
+		singleplayer.getServer().runCommand("item replace entity @e[type=minecraft:armor_stand] armor.chest with minecraft:leather_chestplate[minecraft:dyed_color=3394645,minecraft:custom_data={id:\"VANITY_COAT\"}]");
+		wearPieces(context, singleplayer, shinyHelmet, chestDyed, legsDyed, bootsDyed);
+		context.waitTicks(5);
+		context.takeScreenshot("39b_pack_armor_dyed");
+
+		setCamera(context, CameraType.THIRD_PERSON_BACK);
+		context.waitTicks(5);
+		context.takeScreenshot("39c_pack_armor_dyed_back");
+		setCamera(context, CameraType.THIRD_PERSON_FRONT);
+
+		context.runOnClient(client -> VanityClient.config().packArmor = false);
+		context.runOnClient(client -> check(PackArmor.asset(chestDyed) == null, "Turning pack armor off should give vanilla textures"));
+		context.waitTicks(5);
+		context.takeScreenshot("39d_pack_armor_off");
+		context.runOnClient(client -> VanityClient.config().packArmor = true);
+
+		// Icons: vanilla item model definitions from the converted pack, no mod needed
+		singleplayer.getServer().runCommand("gamemode survival @a");
+		ItemStack[] icons = {chest, chestDyed, legs, legsDyed, boots, bootsDyed, coat, coatDyed, plain};
+		singleplayer.getServer().runOnServer(server -> {
+			var player = singleplayer.getConnection().getServerPlayer();
+			for (int i = 0; i < icons.length; i++) player.getInventory().setItem(9 + i, icons[i].copy());
+		});
+		context.waitFor(client -> ItemStack.isSameItemSameComponents(client.player.getInventory().getItem(9 + icons.length - 1), plain)
+				&& ItemStack.isSameItemSameComponents(client.player.getInventory().getItem(9), chest));
+		context.setScreen(() -> new InventoryScreen(Minecraft.getInstance().player));
+		context.waitTicks(10);
+		context.takeScreenshot("39e_pack_icons_inventory");
+		context.setScreen(() -> null);
+		singleplayer.getServer().runOnServer(server -> {
+			var player = singleplayer.getConnection().getServerPlayer();
+			for (int i = 0; i < icons.length; i++) player.getInventory().setItem(9 + i, ItemStack.EMPTY);
+		});
+		singleplayer.getServer().runCommand("kill @e[type=minecraft:armor_stand]");
 	}
 
 	/** Hides the HUD, chat and toasts so the player is clearly visible in screenshots. */

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "vanity_test:item/vanity_test_armor/vt_leggings_dyed",
+  "layer1": "vanity_test:item/vanity_test_armor/vt_leggings_dyed_overlay"
+ }
+}

@@ -1,0 +1,13 @@
+{
+	"item_ids": ["VANITY_LAYERED_HELMET"],
+	"layers": [
+		{"identifier": "vanity_test:layered", "tint": true},
+		{"identifier": "vanity_test:layered", "suffix": "_overlay"}
+	],
+	"overrides": [
+		{
+			"predicate": {"firmament:display_name": {"regex": ".*Shiny.*"}},
+			"model": "vanity_test:vanity_test_armor/vt"
+		}
+	]
+}

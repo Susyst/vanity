@@ -1,0 +1,15 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "dyeable": {
+     "color_when_undyed": -6265536
+    },
+    "texture": "vanity_test:vanity_coat/vanity_coat_dyed"
+   },
+   {
+    "texture": "vanity_test:vanity_coat/vanity_coat_dyed_overlay"
+   }
+  ]
+ }
+}

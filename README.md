@@ -107,6 +107,26 @@ for any item. Right-clicking a teleport item counts too. Only you see the effect
   carrying that SkyBlock id and name, so texture packs and mods that texture SkyBlock items by id show their texture.
   Armor ids are made on leather pieces and held-item ids on the item you hold; add `@stone_sword` to pick the item.
 
+## SkyBlock armor texture packs
+
+Old SkyBlock texture packs (1.8.9 OptiFine CIT, like FurfSky) don't work on 26.3: vanilla can retexture item icons, but
+not the armor you wear. Vanity reads worn-armor textures in **Firmament's format**
+(`assets/firmskyblock/overrides/armor_models/*.json`), so packs made for Firmament, or converted with the tool below,
+show their armor on 26.3 on every player, armor stand and mob, not just you.
+
+- `"model": "ns:asset"` uses an equipment asset from the pack (`assets/ns/equipment/asset.json`).
+- `"layers": [{"identifier": "ns:name", "tint": true}, {"identifier": "ns:name", "suffix": "_overlay"}]` uses 1.8-style
+  textures at `assets/ns/textures/models/armor/name_layer_1<suffix>.png` (`_layer_2` for leggings). The suffix works.
+- `"overrides"` pick another model or layers with Firmament predicates: `firmament:component` (like the dye color),
+  `firmament:item`, `firmament:display_name`, `firmament:lore`, `firmament:extra_attributes`, `all`, `any` and `not`.
+
+Turn it off with `"packArmor": false` in `config/vanity.json`.
+
+**Converting a 1.8 CIT pack**: `python3 tools/convert_cit_armor.py OldPack.zip NewPack --zip NewPack.zip` makes a 26.3
+pack. Icons become vanilla item model definitions (they pick the texture by SkyBlock id and dye color, no mod needed);
+worn armor becomes equipment assets plus Firmament-format files for Vanity. Pillow (`pip install pillow`) is optional
+and fixes odd PNG formats.
+
 ## Build and test
 
 Requires Java 25. `./gradlew build` produces `build/libs/vanity-<version>.jar`.

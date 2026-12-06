@@ -1,0 +1,26 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "dyeable": {
+     "color_when_undyed": -6265536
+    },
+    "texture": "vanity_test:vanity_test_armor/vt_layer_1_dyed"
+   },
+   {
+    "texture": "vanity_test:vanity_test_armor/vt_layer_1_dyed_overlay"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "dyeable": {
+     "color_when_undyed": -6265536
+    },
+    "texture": "vanity_test:vanity_test_armor/vt_layer_2_dyed"
+   },
+   {
+    "texture": "vanity_test:vanity_test_armor/vt_layer_2_dyed_overlay"
+   }
+  ]
+ }
+}
