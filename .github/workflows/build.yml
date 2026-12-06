@@ -114,7 +114,7 @@ jobs:
           for project in catharsis fabric-language-kotlin; do
             url=$(curl -fsS -G "https://api.modrinth.com/v2/project/$project/version" \
               --data-urlencode 'game_versions=["26.3"]' --data-urlencode 'loaders=["fabric"]' \
-              | jq -r '[.[] | select(.version_type != "alpha")][0] | .version_number + " " + ((.files | map(select(.primary)) + .files)[0].url)')
+              | jq -r '[.[] | select(.version_type != "alpha")][0] | .version_number + " " + (.files | (map(select(.primary)) + .)[0].url)')
             echo "$project: $url"
             curl -fsSL -o "build/run/clientGameTest/mods/$project.jar" "${url#* }"
           done
