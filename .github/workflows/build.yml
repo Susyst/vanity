@@ -110,15 +110,15 @@ jobs:
       - name: install Catharsis for the compatibility test
         continue-on-error: true
         run: |
-          mkdir -p build/run/clientGameTest/mods
+          mkdir -p test-mods
           for project in catharsis fabric-language-kotlin; do
             url=$(curl -fsS -G "https://api.modrinth.com/v2/project/$project/version" \
               --data-urlencode 'game_versions=["26.3"]' --data-urlencode 'loaders=["fabric"]' \
               | jq -r '[.[] | select(.version_type != "alpha")][0] | .version_number + " " + (.files | (map(select(.primary)) + .)[0].url)')
             echo "$project: $url"
-            curl -fsSL -o "build/run/clientGameTest/mods/$project.jar" "${url#* }"
+            curl -fsSL -o "test-mods/$project.jar" "${url#* }"
           done
-          ls -la build/run/clientGameTest/mods
+          ls -la test-mods
 
       - name: run client game test
         id: test

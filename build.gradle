@@ -39,6 +39,11 @@ fabricApi {
 	}
 }
 
+// Optional mods for the in-game test only (CI downloads Catharsis here to test compatibility with it)
+dependencies {
+	gametestRuntimeOnly fileTree(dir: "test-mods", include: "*.jar")
+}
+
 tasks.matching { it.name == "runClientGameTest" }.configureEach {
 	jvmArgs "-Dfabric.client.gametest.disableNetworkSynchronizer=true"
 }
