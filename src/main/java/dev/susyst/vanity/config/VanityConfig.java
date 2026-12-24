@@ -43,6 +43,11 @@ public final class VanityConfig {
 	public boolean enabled = true;
 	/** Also show the looks on the icons of the armor you're wearing, in your inventory. */
 	public boolean showInInventory = true;
+	/** Where the wardrobe was left, so V opens it there again. A fresh config starts on the whole set. */
+	public String wardrobeSlot = "HEAD";
+	public String wardrobePage = "LOOK";
+	public boolean wardrobeAll = true;
+	public float wardrobeYaw = 0.0F;
 	/** Use the armor textures resource packs give SkyBlock items (Firmament format) on worn armor. */
 	public boolean packArmor = true;
 	/** Show runes in first person too (they can get in the way). */
@@ -142,6 +147,8 @@ public final class VanityConfig {
 	}
 
 	private void sanitize() {
+		if (!Float.isFinite(this.wardrobeYaw)) this.wardrobeYaw = 0.0F;
+		this.wardrobeYaw = Math.max(0.0F, Math.min(360.0F, this.wardrobeYaw));
 		if (this.head == null) this.head = new SlotSettings();
 		if (this.chest == null) this.chest = new SlotSettings();
 		if (this.legs == null) this.legs = new SlotSettings();

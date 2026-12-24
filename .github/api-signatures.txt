@@ -1,0 +1,20 @@
+# Class signatures (javap, public/protected only) written to api.txt on the build-output branch while porting.
+# Lines: a class name, or "find:" plus part of a class path to list matching classes.
+net.minecraft.client.gui.components.AbstractWidget
+net.minecraft.client.gui.components.AbstractButton
+net.minecraft.client.gui.components.Button
+net.minecraft.client.gui.components.EditBox
+net.minecraft.client.gui.components.AbstractSliderButton
+net.minecraft.client.gui.screens.Screen
+net.minecraft.util.Mth
+net.minecraft.network.chat.FormattedText
+net.minecraft.world.item.equipment.Equippable$Builder
+net.minecraft.client.particle.Particle
+net.minecraft.client.particle.SingleQuadParticle
+net.minecraft.client.particle.SingleQuadParticle$Layer
+net.minecraft.client.particle.ParticleEngine
+net.minecraft.client.renderer.texture.TextureManager
+find:RenderPipelines
+find:DynamicTexture
+find:client/renderer/texture/
+find:client/particle/

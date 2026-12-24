@@ -177,6 +177,33 @@ public final class VanityScreen extends Screen {
 		this.page = page;
 	}
 
+	/** Opens the wardrobe where you left it: the same tab (a piece, All or Hand), page and turn of the view. */
+	public static VanityScreen reopen() {
+		VanityConfig config = config();
+		CosmeticSlot slot = CosmeticSlot.HEAD;
+		Page page = Page.LOOK;
+
+		for (CosmeticSlot candidate : CosmeticSlot.values()) {
+			if (candidate.name().equals(config.wardrobeSlot)) slot = candidate;
+		}
+
+		for (Page candidate : Page.values()) {
+			if (candidate.name().equals(config.wardrobePage)) page = candidate;
+		}
+
+		VanityScreen screen = new VanityScreen(slot, page);
+		screen.all = config.wardrobeAll && !isHandPage(page);
+		screen.previewYaw = config.wardrobeYaw;
+		return screen;
+	}
+
+	private static boolean isHandPage(Page page) {
+		for (Page hand : HAND_PAGES) {
+			if (hand == page) return true;
+		}
+		return false;
+	}
+
 	/** Opens the wardrobe on the Hand tab (held-item skins). */
 	public static VanityScreen hand() {
 		VanityScreen screen = new VanityScreen(CosmeticSlot.HEAD, Page.HAND);
@@ -1596,7 +1623,13 @@ public final class VanityScreen extends Screen {
 
 	@Override
 	public void removed() {
-		config().save();
+		// Remember the tab and page for next time
+		VanityConfig config = config();
+		config.wardrobeSlot = this.selected.name();
+		config.wardrobePage = this.page.name();
+		config.wardrobeAll = this.all;
+		config.wardrobeYaw = this.previewYaw;
+		config.save();
 		super.removed();
 	}
 }

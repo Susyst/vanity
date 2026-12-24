@@ -140,7 +140,7 @@ public final class VanityClient implements ClientModInitializer {
 
 			while (openKey.consumeClick()) {
 				if (client.player != null && client.gui.screen() == null) {
-					client.gui.setScreen(new VanityScreen());
+					client.gui.setScreen(VanityScreen.reopen());
 				}
 			}
 

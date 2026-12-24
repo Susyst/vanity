@@ -50,6 +50,21 @@ jobs:
           done
           exit 1
 
+      - name: API signatures for porting (from .github/api-signatures.txt)
+        if: always() && hashFiles('.github/api-signatures.txt') != ''
+        continue-on-error: true
+        run: |
+          mcjar=$(for j in $(find ~/.gradle .gradle -name "*.jar" -path "*minecraft*" 2>/dev/null | grep -v sources); do unzip -l "$j" 2>/dev/null | grep -q "net/minecraft/client/Minecraft.class" && echo "$j" && break; done)
+          echo "jar: $mcjar" > api.txt
+          grep -vE '^\s*(#|$)' .github/api-signatures.txt | while read -r line; do
+            if [[ "$line" == find:* ]]; then
+              echo "== ${line}" >> api.txt
+              unzip -l "$mcjar" | awk '{print $4}' | grep -F "${line#find:}" | grep -v '\$[0-9]' | head -200 >> api.txt
+            else
+              javap -protected -cp "$mcjar" "$line" >> api.txt 2>&1 || echo "missing: $line" >> api.txt
+            fi
+          done
+
       - name: collect errors
         if: always()
         run: |
@@ -60,6 +75,7 @@ jobs:
         run: |
           mkdir -p out
           cp build.log errors.txt out/ || true
+          cp api.txt out/ 2>/dev/null || true
           cp build/libs/*.jar out/ 2>/dev/null || true
           echo "${{ steps.build.outcome }}" > out/STATUS
           echo "${GITHUB_SHA}" > out/COMMIT
