@@ -1649,7 +1649,7 @@ public class VanityClientGameTest implements FabricClientGameTest {
 		context.setScreen(VanityScreen::reopen);
 		context.waitTicks(5);
 		context.runOnClient(client -> {
-			check(client.screen instanceof VanityScreen screen && screen.selectedSlot() == CosmeticSlot.LEGS && screen.page() == VanityScreen.Page.STYLE && !screen.allSlots(),
+			check(client.gui.screen() instanceof VanityScreen screen && screen.selectedSlot() == CosmeticSlot.LEGS && screen.page() == VanityScreen.Page.STYLE && !screen.allSlots(),
 					"The wardrobe should reopen on Legs / Style");
 		});
 		context.takeScreenshot("41a_wardrobe_reopens_on_last_tab");
