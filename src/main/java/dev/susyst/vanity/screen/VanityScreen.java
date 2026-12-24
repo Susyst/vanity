@@ -205,6 +205,19 @@ public final class VanityScreen extends Screen {
 		return false;
 	}
 
+	/** The piece being edited, the page, and whether all four pieces are edited at once (for tests). */
+	public CosmeticSlot selectedSlot() {
+		return this.selected;
+	}
+
+	public Page page() {
+		return this.page;
+	}
+
+	public boolean allSlots() {
+		return this.all;
+	}
+
 	/** Opens the wardrobe on the Hand tab (held-item skins). */
 	public static VanityScreen hand() {
 		VanityScreen screen = new VanityScreen(CosmeticSlot.HEAD, Page.HAND);

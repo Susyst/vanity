@@ -5,12 +5,15 @@ import net.minecraft.client.particle.SingleQuadParticle;
 
 /** A particle drawn with one of your own images (config/vanity/particles), animated if it has several frames. */
 public final class VanityParticle extends SingleQuadParticle {
+	/** Particles made so far (for tests). */
+	public static int spawned;
 	private final CustomParticles.Entry entry;
 	private int frame;
 
 	VanityParticle(ClientLevel level, double x, double y, double z, double vx, double vy, double vz, CustomParticles.Entry entry, int color, float size) {
 		super(level, x, y, z, vx, vy, vz, null);
 		this.entry = entry;
+		spawned++;
 		this.xd = vx;
 		this.yd = vy;
 		this.zd = vz;

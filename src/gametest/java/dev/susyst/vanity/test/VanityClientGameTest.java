@@ -3,6 +3,7 @@ package dev.susyst.vanity.test;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -48,6 +49,9 @@ import net.minecraft.world.InteractionHand;
 import dev.susyst.vanity.render.CustomArmors;
 import dev.susyst.vanity.render.PackArmor;
 import dev.susyst.vanity.render.CatharsisCompat;
+import dev.susyst.vanity.render.CustomParticles;
+import dev.susyst.vanity.ServerPacks;
+import dev.susyst.vanity.render.VanityParticle;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.resources.ResourceKey;
@@ -191,6 +195,9 @@ public class VanityClientGameTest implements FabricClientGameTest {
 			testSwingAndAbilities(context, singleplayer);
 			testPackArmor(context, singleplayer);
 			testCatharsisCompat(context, singleplayer);
+			testWardrobeReopens(context);
+			testCustomParticles(context);
+			testServerPackOrder(context);
 			testAutoOutfit(context);
 		}
 	}
@@ -1627,6 +1634,115 @@ public class VanityClientGameTest implements FabricClientGameTest {
 			}
 		});
 		wearPieces(context, singleplayer, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY);
+	}
+
+	/** V opens the wardrobe on the tab and page it was closed on, not always the helmet. */
+	private static void testWardrobeReopens(ClientGameTestContext context) {
+		context.setScreen(() -> new VanityScreen(CosmeticSlot.LEGS, VanityScreen.Page.STYLE));
+		context.waitTicks(3);
+		context.setScreen(() -> null);
+		context.runOnClient(client -> {
+			VanityConfig config = VanityClient.config();
+			check(config.wardrobeSlot.equals("LEGS") && config.wardrobePage.equals("STYLE") && !config.wardrobeAll,
+					"Closing the wardrobe should remember Legs / Style, got " + config.wardrobeSlot + " / " + config.wardrobePage + " all=" + config.wardrobeAll);
+		});
+		context.setScreen(VanityScreen::reopen);
+		context.waitTicks(5);
+		context.runOnClient(client -> {
+			check(client.screen instanceof VanityScreen screen && screen.selectedSlot() == CosmeticSlot.LEGS && screen.page() == VanityScreen.Page.STYLE && !screen.allSlots(),
+					"The wardrobe should reopen on Legs / Style");
+		});
+		context.takeScreenshot("41a_wardrobe_reopens_on_last_tab");
+		context.setScreen(() -> null);
+	}
+
+	/** Your own particle PNGs (config/vanity/particles) as rune effects, including an animated one. */
+	private static void testCustomParticles(ClientGameTestContext context) {
+		context.runOnClient(client -> {
+			CustomParticles.reload(client);
+			check(CustomParticles.find("star") != null, "The example star particle should load, got " + CustomParticles.all());
+			check(CustomParticles.find("pulse") != null && CustomParticles.find("pulse").frames() == 4, "The example pulse particle should load with 4 frames");
+
+			VanityConfig config = VanityClient.config();
+			for (CosmeticSlot slot : CosmeticSlot.values()) {
+				set(config.get(slot), "", FitMode.STRETCH);
+				config.get(slot).resetArmorStyle();
+				config.get(slot).rune.enabled = false;
+			}
+			rune(config.chest.rune, RuneEffect.CUSTOM, RuneShape.WINGS, 0xFFFFFF, 1.6F, 28);
+			config.chest.rune.particle = "pulse";
+			rune(config.head.rune, RuneEffect.CUSTOM, RuneShape.HALO, 0xFFD24F, 1.3F, 16);
+			config.head.rune.particle = "star";
+			VanityParticle.spawned = 0;
+			faceForward(client);
+		});
+		setCamera(context, CameraType.THIRD_PERSON_BACK);
+		cleanView(context);
+		context.waitTicks(40);
+		context.runOnClient(client -> check(VanityParticle.spawned > 20, "Custom particle runes should spawn, got " + VanityParticle.spawned));
+		context.takeScreenshot("41b_custom_particle_runes");
+
+		context.setScreen(() -> new VanityScreen(CosmeticSlot.CHEST, VanityScreen.Page.RUNE));
+		context.waitTicks(5);
+		context.takeScreenshot("41c_rune_page_your_particle");
+		context.setScreen(() -> null);
+		setCamera(context, CameraType.THIRD_PERSON_FRONT);
+
+		context.runOnClient(client -> {
+			for (CosmeticSlot slot : CosmeticSlot.values()) VanityClient.config().get(slot).rune.enabled = false;
+		});
+	}
+
+	/**
+	 * A server resource pack (pushed like a server would) can be moved under your own packs, and Vanity puts it back
+	 * there when the pack list is rebuilt. Moving it back to the top forgets that. Server packs aren't saved in options.
+	 */
+	private static void testServerPackOrder(ClientGameTestContext context) {
+		java.util.UUID packId = java.util.UUID.fromString("7a1e5e3c-0000-4000-8000-000000000042");
+		Path zip = context.computeOnClient(client -> client.gameDirectory.toPath().resolve("vanity_test_server_pack.zip"));
+
+		try (java.util.zip.ZipOutputStream out = new java.util.zip.ZipOutputStream(Files.newOutputStream(zip))) {
+			out.putNextEntry(new java.util.zip.ZipEntry("pack.mcmeta"));
+			out.write("{\"pack\":{\"description\":\"Vanity test server pack\",\"min_format\":104,\"max_format\":104}}".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+			out.closeEntry();
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+
+		context.runOnClient(client -> {
+			VanityClient.config().packsAboveServer = new ArrayList<>(List.of("file/" + PACK));
+			client.getDownloadedPackSource().pushLocalPack(packId, zip);
+		});
+		context.waitFor(client -> client.getResourcePackRepository().getSelectedIds().stream().anyMatch(ServerPacks::isServerPack) && client.gui.overlay() == null, 20 * 120);
+		context.waitTicks(10);
+
+		context.runOnClient(client -> {
+			PackRepository packs = client.getResourcePackRepository();
+			List<String> ids = new ArrayList<>(packs.getSelectedIds());
+			String server = ids.stream().filter(ServerPacks::isServerPack).findFirst().orElseThrow();
+			int serverIndex = ids.indexOf(server);
+			int mine = ids.indexOf("file/" + PACK);
+			check(mine > serverIndex, "The server pack should sit under " + PACK + " (bottom first): " + ids);
+			check(!packs.getPack(server).isFixedPosition(), "Server packs should be movable in the Resource Packs screen");
+
+			// Moved back to the top: nothing is kept above it any more
+			List<String> top = new ArrayList<>(ids);
+			top.remove(server);
+			top.add(server);
+			packs.setSelected(top);
+			check(VanityClient.config().packsAboveServer.isEmpty(), "Moving the server pack to the top should forget the spot, got " + VanityClient.config().packsAboveServer);
+			check(packs.getSelectedIds().stream().reduce((a, b) -> b).orElse("").equals(server), "The server pack should be on top again");
+
+			// And under your pack again, like dragging it down in the screen
+			packs.setSelected(ids);
+			check(VanityClient.config().packsAboveServer.contains("file/" + PACK), "Moving the server pack down should remember your packs above it, got " + VanityClient.config().packsAboveServer);
+			client.options.updateResourcePacks(packs);
+			check(client.options.resourcePacks.stream().noneMatch(ServerPacks::isServerPack), "Server packs shouldn't be saved in options.txt: " + client.options.resourcePacks);
+			System.out.println("[vanity-test] pack order with a server pack (bottom first): " + new ArrayList<>(packs.getSelectedIds()));
+		});
+
+		context.runOnClient(client -> client.getDownloadedPackSource().popPack(packId));
+		context.waitFor(client -> client.getResourcePackRepository().getSelectedIds().stream().noneMatch(ServerPacks::isServerPack) && client.gui.overlay() == null, 20 * 120);
 	}
 
 	/** Hides the HUD, chat and toasts so the player is clearly visible in screenshots. */

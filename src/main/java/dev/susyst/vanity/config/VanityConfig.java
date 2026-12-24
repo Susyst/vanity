@@ -48,6 +48,10 @@ public final class VanityConfig {
 	public String wardrobePage = "LOOK";
 	public boolean wardrobeAll = true;
 	public float wardrobeYaw = 0.0F;
+	/** Lets you move server resource packs (like Wynncraft's) in the Resource Packs screen. */
+	public boolean movableServerPacks = true;
+	/** Your packs you put above the server's packs (ids), so they stay there each time you join. */
+	public List<String> packsAboveServer = new ArrayList<>();
 	/** Use the armor textures resource packs give SkyBlock items (Firmament format) on worn armor. */
 	public boolean packArmor = true;
 	/** Show runes in first person too (they can get in the way). */
@@ -147,6 +151,8 @@ public final class VanityConfig {
 	}
 
 	private void sanitize() {
+		if (this.packsAboveServer == null) this.packsAboveServer = new ArrayList<>();
+		this.packsAboveServer.removeIf(id -> id == null || id.isEmpty());
 		if (!Float.isFinite(this.wardrobeYaw)) this.wardrobeYaw = 0.0F;
 		this.wardrobeYaw = Math.max(0.0F, Math.min(360.0F, this.wardrobeYaw));
 		if (this.head == null) this.head = new SlotSettings();

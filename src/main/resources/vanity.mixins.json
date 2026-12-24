@@ -12,7 +12,10 @@
 		"GuiGraphicsExtractorMixin",
 		"HudMixin",
 		"HumanoidArmorLayerMixin",
-		"LivingEntitySwingMixin"
+		"LivingEntitySwingMixin",
+		"OptionsMixin",
+		"PackMixin",
+		"PackRepositoryMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

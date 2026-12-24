@@ -107,6 +107,19 @@ for any item. Right-clicking a teleport item counts too. Only you see the effect
   carrying that SkyBlock id and name, so texture packs and mods that texture SkyBlock items by id show their texture.
   Armor ids are made on leather pieces and held-item ids on the item you hold; add `@stone_sword` to pick the item.
 
+## Server resource packs you can move
+
+Vanilla pins a server's resource pack (like Wynncraft's) to the top, so nothing of yours can change what it changes.
+With Vanity, server packs can be moved in the Resource Packs screen like any other pack: put your GUI pack above it.
+Vanity remembers which of your packs you put above the server's and keeps them there every time you join. Turn it off
+with `"movableServerPacks": false` in `config/vanity.json`.
+
+## Your own rune particles
+
+Put PNGs in `config/vanity/particles` and pick them on the Rune page under Effect → "Yours: <name>". A square image
+(16x16 is plenty) is one particle; square frames stacked top to bottom play as an animation. The rune color tints them
+(white keeps your colors). The folder starts with two examples.
+
 ## SkyBlock armor texture packs
 
 Old SkyBlock texture packs (1.8.9 OptiFine CIT, like FurfSky) don't work on 26.4.1: vanilla can retexture item icons, but
