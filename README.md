@@ -114,6 +114,16 @@ With Vanity, server packs can be moved in the Resource Packs screen like any oth
 Vanity remembers which of your packs you put above the server's and keeps them there every time you join. Turn it off
 with `"movableServerPacks": false` in `config/vanity.json`.
 
+## Extras: 3D cosmetics
+
+Hats, face pieces, wings and packs, and pets, on the wardrobe's Extras page. Each has its own color, size, height and
+forward setting, and outfits save them. The art is made by `tools/make_cosmetics.py`.
+
+## Your own rune shapes
+
+Put PNGs (16x16 to 64x64) in `config/vanity/shapes` and pick them on the Rune page under Shape → "Yours: <name>". Each
+visible pixel becomes a particle behind your back; colored pixels keep their color.
+
 ## Your own rune particles
 
 Put PNGs in `config/vanity/particles` and pick them on the Rune page under Effect → "Yours: <name>". A square image

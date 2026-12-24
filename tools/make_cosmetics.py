@@ -304,8 +304,8 @@ WEAPONS = {"ember_blade": ember, "frostfang": frostfang, "void_reaper": reaper, 
 BIG = {
     "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 7.0, 2.0], "scale": [1.45, 1.45, 0.95]},
     "thirdperson_lefthand": {"rotation": [0, 90, -55], "translation": [0, 7.0, 2.0], "scale": [1.45, 1.45, 0.95]},
-    "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 4.6, 1.13], "scale": [0.9, 0.9, 0.68]},
-    "firstperson_lefthand": {"rotation": [0, 90, -25], "translation": [1.13, 4.6, 1.13], "scale": [0.9, 0.9, 0.68]},
+    "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 3.5, 1.13], "scale": [0.74, 0.74, 0.68]},
+    "firstperson_lefthand": {"rotation": [0, 90, -25], "translation": [1.13, 3.5, 1.13], "scale": [0.74, 0.74, 0.68]},
 }
 
 
