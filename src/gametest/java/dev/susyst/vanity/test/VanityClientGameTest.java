@@ -1866,6 +1866,7 @@ public class VanityClientGameTest implements FabricClientGameTest {
 			context.waitTicks(12);
 			context.takeScreenshot("43b_weapon_" + id);
 			setCamera(context, CameraType.FIRST_PERSON);
+			context.runOnClient(client -> showHud(client));
 			context.waitTicks(12);
 			context.takeScreenshot("43c_weapon_" + id + "_first_person");
 		}
@@ -1890,6 +1891,7 @@ public class VanityClientGameTest implements FabricClientGameTest {
 		for (RuneShape shape : RuneShape.values()) {
 			if (shape.ordinal() <= RuneShape.TRAIL.ordinal()) continue;
 			context.runOnClient(client -> {
+				VanityClient.config().chest.onlyWhenWorn = false;
 				Rune r = VanityClient.config().chest.rune;
 				rune(r, RuneEffect.CUSTOM, shape, 0xFF5FA0, 0.8F, 40);
 				r.particle = "vanity." + List.of("sparkle", "heart", "snowflake", "petal", "bubble", "feather", "butterfly", "moon", "pixel").get(shape.ordinal() % 9);
