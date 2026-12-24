@@ -25,15 +25,15 @@ public final class GlassEditBox extends EditBox {
 	}
 
 	@Override
-	public void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-		boolean hot = this.isFocused() || this.isMouseOver(mouseX, mouseY);
+	public void extractWidgetRenderState(GuiGraphicsExtractor g) {
+		boolean hot = this.isFocused() || this.isHovered();
 		Glass.fill(g, this.fieldX, this.fieldY, this.fieldW, this.fieldH, 0x40000000);
 		Glass.border(g, this.fieldX, this.fieldY, this.fieldW, this.fieldH, this.isFocused() ? Glass.ACCENT : hot ? 0x60FFFFFF : Glass.CONTROL_BORDER);
-		super.extractWidgetRenderState(g, mouseX, mouseY, a);
+		super.extractWidgetRenderState(g);
 	}
 
 	@Override
 	public boolean isMouseOver(double mouseX, double mouseY) {
-		return this.visible && mouseX >= this.fieldX && mouseY >= this.fieldY && mouseX < this.fieldX + this.fieldW && mouseY < this.fieldY + this.fieldH;
+		return this.isVisible() && mouseX >= this.fieldX && mouseY >= this.fieldY && mouseX < this.fieldX + this.fieldW && mouseY < this.fieldY + this.fieldH;
 	}
 }

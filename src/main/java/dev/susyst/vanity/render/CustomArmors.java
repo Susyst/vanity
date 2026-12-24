@@ -113,7 +113,9 @@ public final class CustomArmors {
 
 		ItemStack stack = new ItemStack(base);
 		Equippable old = stack.get(DataComponents.EQUIPPABLE);
-		stack.set(DataComponents.EQUIPPABLE, Equippable.builder(old.slot()).setEquipSound(old.equipSound()).setAsset(armor.assetKey()).build());
+		Equippable.Builder builder = Equippable.builder(old.slot()).setAsset(armor.assetKey());
+		old.equipSound().ifPresentOrElse(builder::setEquipSound, builder::noEquidSound);
+		stack.set(DataComponents.EQUIPPABLE, builder.build());
 		stack.set(DataComponents.DYED_COLOR, new DyedItemColor(armor.color()));
 		stack.set(DataComponents.CUSTOM_NAME, Component.literal(armor.name() + " " + pieceName(base)).withStyle(style -> style.withItalic(false)));
 		return stack;

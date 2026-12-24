@@ -41,12 +41,12 @@ public final class ValueSlider extends AbstractSliderButton {
 	}
 
 	@Override
-	public void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+	public void extractWidgetRenderState(GuiGraphicsExtractor g) {
 		int x = this.getX();
 		int y = this.getY();
 		int w = this.getWidth();
 		int h = this.getHeight();
-		boolean hot = this.active && this.isHoveredOrFocused();
+		boolean hot = this.active && (this.isHovered() || this.isFocused());
 
 		Glass.fill(g, x, y, w, h, hot ? Glass.CONTROL_HOVER : Glass.CONTROL);
 		int filled = (int) Math.round(this.value * (w - 2));

@@ -140,3 +140,12 @@ net.minecraft.client.gui.components.Renderable
 find:/rendertype/
 find:RenderSetup
 find:client/renderer/oit/
+net.minecraft.client.renderer.texture.TextureManager
+net.minecraft.client.renderer.texture.TextureResources
+net.minecraft.client.renderer.texture.TextureHandle
+net.minecraft.client.renderer.texture.TextureProvider$IntermediaryResources
+net.minecraft.client.resources.metadata.texture.TextureMetadataSection
+net.minecraft.client.renderer.pipeline.RenderPipelines$EntityParameters
+net.minecraft.client.renderer.pipeline.RenderPipelines$ParticleParameters
+net.minecraft.client.particle.SingleQuadParticle$FacingCameraMode
+net.minecraft.client.renderer.texture.TextureAtlasSprite

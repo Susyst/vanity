@@ -1062,21 +1062,21 @@ public final class VanityScreen extends Screen {
 
 		for (Map.Entry<Page, GlassButton> entry : this.pageTabs.entrySet()) {
 			entry.getValue().selected = entry.getKey() == this.page;
-			entry.getValue().visible = !hand;
+			entry.getValue().setVisible(!hand);
 		}
 
 		for (int i = 0; i < this.handPageTabs.size(); i++) {
-			this.handPageTabs.get(i).visible = hand;
+			this.handPageTabs.get(i).setVisible(hand);
 			this.handPageTabs.get(i).selected = this.page == HAND_PAGES[i];
 		}
 
 		for (Map.Entry<Page, List<AbstractWidget>> entry : this.pageWidgets.entrySet()) {
 			boolean visible = entry.getKey() == this.page;
-			for (AbstractWidget widget : entry.getValue()) widget.visible = visible;
+			for (AbstractWidget widget : entry.getValue()) widget.setVisible(visible);
 		}
 
 		if (this.all) {
-			for (AbstractWidget widget : this.singleSlotWidgets) widget.visible = false;
+			for (AbstractWidget widget : this.singleSlotWidgets) widget.setVisible(false);
 		}
 
 		for (Runnable syncer : this.syncers) syncer.run();
@@ -1306,7 +1306,7 @@ public final class VanityScreen extends Screen {
 	/** Centre of the visible widget whose label starts with {@code prefix}, or null. */
 	public double[] widgetCenter(String prefix) {
 		for (var child : this.children()) {
-			if (child instanceof net.minecraft.client.gui.components.AbstractWidget widget && widget.visible && widget.getMessage().getString().startsWith(prefix)) {
+			if (child instanceof net.minecraft.client.gui.components.AbstractWidget widget && widget.isVisible() && widget.getMessage().getString().startsWith(prefix)) {
 				return new double[] {widget.getX() + widget.getWidth() / 2.0, widget.getY() + widget.getHeight() / 2.0};
 			}
 		}
@@ -1471,13 +1471,15 @@ public final class VanityScreen extends Screen {
 
 	/** Blur the world behind the wardrobe and darken it slightly. */
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		this.extractBlurredBackground(graphics);
 		graphics.fillGradient(0, 0, this.width, this.height, 0x40050812, 0x90050812);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		// Glass panels: preview on the left, controls on the right
 		Glass.panel(graphics, 8, 8, this.previewRight, this.height - 8);
 		Glass.panel(graphics, this.panelX - 8, 8, this.panelX + this.panelW + 8, this.height - 8);
@@ -1492,7 +1494,11 @@ public final class VanityScreen extends Screen {
 
 		// While a menu is open, widgets under it shouldn't light up
 		boolean overMenu = this.inMenu(mouseX, mouseY) || this.pickerOpen();
-		super.extractRenderState(graphics, overMenu ? -1 : mouseX, overMenu ? -1 : mouseY, a);
+		if (overMenu) {
+			graphics.extractWithoutMouse(() -> super.extractRenderState(graphics));
+		} else {
+			super.extractRenderState(graphics);
+		}
 
 		switch (this.page) {
 			case LOOK -> {

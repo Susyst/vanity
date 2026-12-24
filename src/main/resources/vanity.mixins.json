@@ -12,8 +12,7 @@
 		"GuiGraphicsExtractorMixin",
 		"HudMixin",
 		"HumanoidArmorLayerMixin",
-		"LivingEntitySwingMixin",
-		"RenderTypeAccessor"
+		"LivingEntitySwingMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
