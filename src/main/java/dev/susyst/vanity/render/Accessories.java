@@ -6,6 +6,7 @@ import java.util.Map;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import org.joml.Matrix4f;
 
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.player.PlayerModel;
@@ -120,7 +121,7 @@ public final class Accessories {
 				case PET -> {
 					float bob = (float) Math.sin(state.ageInTicks * 0.09F);
 					pose.translate(14 * PIXEL, (-9 + bob * 1.5F) * PIXEL, 2 * PIXEL);
-					pose.mulPose(Axis.ZP.rotationDegrees(180.0F + 5.0F * (float) Math.sin(state.ageInTicks * 0.05F)));
+					pose.mulPose(new Matrix4f().rotation(Axis.ZP.rotationDegrees(180.0F + 5.0F * (float) Math.sin(state.ageInTicks * 0.05F))));
 				}
 			}
 
@@ -137,7 +138,7 @@ public final class Accessories {
 				if (piece.item == Accessory.SHEATHED) {
 					// Handle over the shoulder, blade pointing down
 					pose.translate(0.0F, 0.0F, 3.7F * PIXEL);
-					pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
+					pose.mulPose(new Matrix4f().rotation(Axis.ZP.rotationDegrees(180.0F)));
 					pose.scale(1.15F, 1.15F, 1.15F);
 				}
 				item.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
@@ -151,14 +152,14 @@ public final class Accessories {
 		part.translateAndRotate(pose);
 		pose.translate(0.0F, y * PIXEL, 0.0F);
 		// Player models are upside down compared to item models
-		pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
+		pose.mulPose(new Matrix4f().rotation(Axis.ZP.rotationDegrees(180.0F)));
 	}
 
 	/** One wing turned around its hinge at the middle of the back. */
 	private static void wing(PoseStack pose, SubmitNodeCollector collector, ItemStackRenderState wing, float degrees, int light, AvatarRenderState state) {
 		pose.pushPose();
 		pose.translate(0.0F, 0.0F, 3.0F * PIXEL);
-		pose.mulPose(Axis.YP.rotationDegrees(degrees));
+		pose.mulPose(new Matrix4f().rotation(Axis.YP.rotationDegrees(degrees)));
 		pose.translate(0.0F, 0.0F, -3.0F * PIXEL);
 		wing.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
 		pose.popPose();
