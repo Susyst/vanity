@@ -27,6 +27,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ResolvableProfile;
+import net.minecraft.client.gui.screens.packs.PackSelectionModel;
 import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -1726,24 +1727,61 @@ public class VanityClientGameTest implements FabricClientGameTest {
 			check(mine > serverIndex, "The server pack should sit under " + PACK + " (bottom first): " + ids);
 			check(!packs.getPack(server).isFixedPosition(), "Server packs should be movable in the Resource Packs screen");
 
-			// Moved back to the top: nothing is kept above it any more
-			List<String> top = new ArrayList<>(ids);
-			top.remove(server);
-			top.add(server);
-			packs.setSelected(top);
-			check(VanityClient.config().packsAboveServer.isEmpty(), "Moving the server pack to the top should forget the spot, got " + VanityClient.config().packsAboveServer);
-			check(packs.getSelectedIds().stream().reduce((a, b) -> b).orElse("").equals(server), "The server pack should be on top again");
+		});
 
-			// And under your pack again, like dragging it down in the screen
-			packs.setSelected(ids);
-			check(VanityClient.config().packsAboveServer.contains("file/" + PACK), "Moving the server pack down should remember your packs above it, got " + VanityClient.config().packsAboveServer);
-			client.options.updateResourcePacks(packs);
-			check(client.options.resourcePacks.stream().noneMatch(ServerPacks::isServerPack), "Server packs shouldn't be saved in options.txt: " + client.options.resourcePacks);
-			System.out.println("[vanity-test] pack order with a server pack (bottom first): " + new ArrayList<>(packs.getSelectedIds()));
+		// Up to the top through the Resource Packs screen's own list, then back down under a pack of yours
+		moveServerPack(context, true);
+		context.runOnClient(client -> {
+			check(VanityClient.config().packsAboveServer.isEmpty(), "Moving the server pack to the top should forget the spot, got " + VanityClient.config().packsAboveServer);
+			check(client.getResourcePackRepository().getSelectedIds().stream().reduce((a, b) -> b).orElse("").startsWith("server/"), "The server pack should be on top again");
+		});
+		moveServerPack(context, false);
+		context.runOnClient(client -> {
+			List<String> ids = new ArrayList<>(client.getResourcePackRepository().getSelectedIds());
+			check(ids.size() > 1 && ServerPacks.isServerPack(ids.get(ids.size() - 2)), "The server pack should be right under the top pack: " + ids);
+			check(VanityClient.config().packsAboveServer.equals(List.of(ids.getLast())), "The pack above it should be remembered, got " + VanityClient.config().packsAboveServer);
+			// What the game really uses, bottom first
+			List<String> loaded = client.getResourceManager().listPacks().map(pack -> pack.packId()).toList();
+			check(loaded.indexOf(ids.get(ids.size() - 2)) >= 0 && loaded.indexOf(ids.get(ids.size() - 2)) < loaded.indexOf(ids.getLast()), "The loaded packs should be in the new order: " + loaded);
+			// Applying again without a change doesn't reload
+			client.options.updateResourcePacks(client.getResourcePackRepository());
+			check(client.gui.overlay() == null, "Nothing moved, so packs shouldn't reload");
+
+			try {
+				String saved = Files.readString(client.gameDirectory.toPath().resolve("options.txt"));
+				check(!saved.contains("server/00"), "Server packs shouldn't be saved in options.txt");
+			} catch (IOException e) {
+				throw new UncheckedIOException(e);
+			}
+			System.out.println("[vanity-test] server pack order ok, top packs: " + ids.subList(ids.size() - 3, ids.size()));
 		});
 
 		context.runOnClient(client -> client.getDownloadedPackSource().popPack(packId));
 		context.waitFor(client -> client.getResourcePackRepository().getSelectedIds().stream().noneMatch(ServerPacks::isServerPack) && client.gui.overlay() == null, 20 * 120);
+	}
+
+	/** Moves the server pack to the top, or one down, like the arrows in the Resource Packs screen, and applies it. */
+	private static void moveServerPack(ClientGameTestContext context, boolean toTop) {
+		context.runOnClient(client -> {
+			PackSelectionModel model = new PackSelectionModel(entry -> { }, pack -> null, client.getResourcePackRepository(), client.options::updateResourcePacks);
+
+			for (int i = 0; i < 50; i++) {
+				PackSelectionModel.Entry entry = model.getSelected().filter(e -> ServerPacks.isServerPack(e.getId())).findFirst().orElseThrow();
+				if (toTop) {
+					if (!entry.canMoveUp()) break;
+					entry.moveUp();
+				} else {
+					check(entry.canMoveDown(), "The server pack should have a down arrow");
+					entry.moveDown();
+					break;
+				}
+			}
+
+			model.commit();
+			check(client.gui.overlay() != null, "Moving the server pack should reload packs");
+		});
+		context.waitFor(client -> client.gui.overlay() == null, 20 * 120);
+		context.waitTicks(5);
 	}
 
 	/** Hides the HUD, chat and toasts so the player is clearly visible in screenshots. */

@@ -12,7 +12,17 @@ import net.minecraft.server.packs.repository.Pack;
  * server's, and keeps them there every time you join, even though the server pack's id changes each session.
  */
 public final class ServerPacks {
+	/** A server pack was moved since packs were last applied. */
+	private static boolean moved;
+
 	private ServerPacks() {
+	}
+
+	/** Whether a server pack was moved since the last call, so packs need a reload. */
+	public static boolean takeMoved() {
+		boolean was = moved;
+		moved = false;
+		return was;
 	}
 
 	public static boolean isServerPack(String id) {
@@ -47,6 +57,7 @@ public final class ServerPacks {
 
 		if (!seenServer) return;
 		if (!above.equals(VanityClient.config().packsAboveServer)) {
+			moved = true;
 			VanityClient.config().packsAboveServer = above;
 			VanityClient.config().save();
 		}

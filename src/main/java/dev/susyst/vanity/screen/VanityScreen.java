@@ -821,7 +821,7 @@ public final class VanityScreen extends Screen {
 		GlassButton firstPerson = this.button(Page.RUNE, x3, r3, thirdW, "", () -> config().runesInFirstPerson = !config().runesInFirstPerson);
 		firstPerson.setTooltip(tip("ON: runes only show in third person (F5). OFF: also in first person, where they can get in your way."));
 		this.sync(() -> firstPerson.setMessage(Component.literal("F5 only: " + onOff(!config().runesInFirstPerson))));
-		this.button(Page.RUNE, this.panelX, r4, thirdW, "Reset", () -> {
+		this.button(Page.RUNE, this.panelX, r4, sixthW, "Reset", () -> {
 			boolean wasOn = this.rune().enabled;
 			RuneEffect effect = this.rune().effect;
 			this.current().rune = new Rune();
@@ -831,10 +831,9 @@ public final class VanityScreen extends Screen {
 		this.dropdown(Page.RUNE, x2, r4, thirdW, "React", () -> enumOptions(RuneReaction.values(), r -> r.label), () -> this.rune().react.ordinal(),
 				index -> this.rune().react = RuneReaction.values()[index])
 				.setTooltip(tip("Hit: a burst when you take damage. Sprint: twice as dense, bigger and faster while sprinting."));
-		this.copyToAllButton(Page.RUNE, x3, r4, thirdW, "rune", s -> s.rune = this.rune().copy());
-		this.button(Page.RUNE, this.panelX, r4 + step, this.panelW, "Your particles…", this::openParticleFolder)
+		this.copyToAllButton(Page.RUNE, this.panelX + sixthW + GAP, r4, thirdW - sixthW - GAP, "To all", "rune", s -> s.rune = this.rune().copy());
+		this.button(Page.RUNE, x3, r4, thirdW, "Particles…", this::openParticleFolder)
 				.setTooltip(tip("Draw your own particle: put PNGs in config/vanity/particles, then pick them under Effect. A tall image of square frames is animated."));
-		this.hintY.put(Page.RUNE, r4 + 2 * step + 2);
 
 		// ---- Outfits ----
 		this.dropdown(Page.OUTFITS, this.panelX, r0, this.panelW, "Outfit", "Not saved", this::outfitOptions,
