@@ -42,3 +42,4 @@ replay_*.log
 # local tool output
 javac.*.args
 test-mods/
+__pycache__/

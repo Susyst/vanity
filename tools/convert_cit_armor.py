@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
 Converts an OptiFine/MCPatcher CIT resource pack of SkyBlock armor (the 1.8.9 kind, like FurfSky) to a pack for
-Minecraft 26.3.
+Minecraft 26.4.1.
 
   Item icons   -> vanilla item model definitions (assets/minecraft/items/<item>.json). They pick a model by the
                   SkyBlock id in the item's custom_data and by its dye color, so icons work without any mod.
   Worn armor   -> vanilla equipment assets (assets/<namespace>/equipment/...) plus Firmament-format overrides
                   (assets/firmskyblock/overrides/armor_models/<id>.json) that tell which asset each SkyBlock id
-                  uses. Vanity 0.20+ reads those on 26.3 (Firmament reads them too, where it runs).
+                  uses. Vanity 0.20+ reads those on 26.4.1 (Firmament reads them too, where it runs).
 
 Rules are matched like OptiFine does: by nbt.ExtraAttributes.id (plain, regex: or pattern:), optionally by
 nbt.display.color, and the highest weight wins. Rules that check other NBT are skipped with a warning.
@@ -27,7 +27,7 @@ import sys
 import tempfile
 import zipfile
 
-PACK_FORMAT = 97  # Minecraft 26.3 (resource pack format 97.1)
+PACK_FORMAT = 104  # Minecraft 26.4.1 (resource pack format 104)
 LEATHER = -6265536  # vanilla undyed leather color
 TRIMS = ["quartz", "iron", "netherite", "redstone", "copper", "gold", "emerald", "diamond", "lapis", "amethyst", "resin"]
 SLOTS = ["helmet", "chestplate", "leggings", "boots"]
@@ -260,7 +260,7 @@ def copy_png(source, target):
 
 
 def vanilla_item(item):
-	"""The 26.3 vanilla definition of an armor item (trims, and the leather dye)."""
+	"""The 26.4.1 vanilla definition of an armor item (trims, and the leather dye)."""
 	def model(name):
 		node = {"type": "minecraft:model", "model": "minecraft:item/" + name}
 		if item.startswith("leather_"):
@@ -481,7 +481,7 @@ def convert(src, out, namespace):
 def main():
 	parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	parser.add_argument("source", help="the CIT pack: a folder or a .zip")
-	parser.add_argument("output", help="folder to write the 26.3 pack to (must not exist yet)")
+	parser.add_argument("output", help="folder to write the 26.4.1 pack to (must not exist yet)")
 	parser.add_argument("--namespace", default="skyblock_armor", help="namespace for the converted textures")
 	parser.add_argument("--description", help="pack description (default: the old one)")
 	parser.add_argument("--zip", help="also write the pack as this .zip")
@@ -518,9 +518,9 @@ def main():
 				if isinstance(old, dict):
 					old = old.get("text", "")
 				first, _, rest = str(old).partition("\n")
-				description = f"{first} (26.3)" + ("\n" + rest if rest else "")
+				description = f"{first} (26.4.1)" + ("\n" + rest if rest else "")
 			except (OSError, ValueError, KeyError):
-				description = "SkyBlock armor (26.3)"
+				description = "SkyBlock armor (26.4.1)"
 		with open(os.path.join(args.output, "pack.mcmeta"), "w", encoding="utf-8") as f:
 			json.dump({"pack": {"description": description, "min_format": PACK_FORMAT, "max_format": PACK_FORMAT}}, f, indent=1, ensure_ascii=False)
 			f.write("\n")
