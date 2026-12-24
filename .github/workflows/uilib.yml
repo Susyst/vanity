@@ -1,0 +1,61 @@
+name: uilib-port
+on:
+  push:
+    branches: [uilib-port]
+permissions:
+  contents: write
+jobs:
+  port:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with: { java-version: '25', distribution: 'microsoft' }
+      - name: display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb mesa-vulkan-drivers libgl1-mesa-dri
+      - name: build UI Lib for 26.4.1
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          mkdir -p out
+          git clone -q --depth 1 --branch 23.1.0 https://github.com/DAQEM/UILib.git uilib
+          cd uilib
+          sed -i 's/^version=.*/version=23.1.0+26.4.1/; s/^supported_minecraft_versions=.*/supported_minecraft_versions=26.4.1/; s/^minecraft_version=.*/minecraft_version=26.4.1/; s/^neo_form_version=.*/neo_form_version=26.4.1-1/; s/^fabric_version=.*/fabric_version=0.170.0+26.4.1/' gradle.properties
+          sed -i '/include("neoforge")/d; /include("testmod-neoforge")/d' settings.gradle
+          chmod +x gradlew
+          if ! ./gradlew :fabric:build :testmod-fabric:build --stacktrace 2>&1 | tee ../out/build.log; then
+            echo "retry with the 26.4 NeoForm for the shared module" | tee -a ../out/build.log
+            sed -i 's/^neo_form_version=.*/neo_form_version=26.4-1/' gradle.properties
+            ./gradlew :fabric:build :testmod-fabric:build --stacktrace 2>&1 | tee -a ../out/build.log
+          fi
+          cp fabric/build/libs/*.jar testmod-fabric/build/libs/*.jar ../out/
+      - name: run both jars in the game
+        if: steps.build.outcome == 'success'
+        run: |
+          git clone -q --depth 1 --branch main "https://github.com/$GITHUB_REPOSITORY.git" harness || git clone -q --depth 1 --branch main "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" harness
+          curl -fsSL -o original.jar https://github.com/DAQEM/UILib/releases/download/23.1.0/uilib-fabric-23.1.0.jar || echo "no original jar"
+          cd harness
+          rm src/gametest/java/dev/susyst/vanity/test/*.java
+          cp ../UilibTest.java src/gametest/java/dev/susyst/vanity/test/
+          sed -i 's/VanityClientGameTest/UilibTest/' src/gametest/resources/fabric.mod.json
+          chmod +x gradlew
+          for kind in ported original; do
+            rm -rf test-mods build/run; mkdir -p test-mods
+            cp $(ls ../out/*testmod-fabric*.jar | grep -v sources) test-mods/
+            if [ $kind = ported ]; then cp $(ls ../out/uilib-fabric*.jar | grep -v sources) test-mods/; else [ -f ../original.jar ] || continue; cp ../original.jar test-mods/; fi
+            xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest --stacktrace > ../out/test-$kind.log 2>&1 && echo success > ../out/STATUS-$kind || echo failure > ../out/STATUS-$kind
+            mkdir -p ../out/$kind; cp build/run/clientGameTest/screenshots/*.png ../out/$kind/ 2>/dev/null || true
+          done
+      - name: publish
+        if: always()
+        run: |
+          mkdir -p out && cd out && echo "$GITHUB_SHA" > COMMIT && echo "${{ steps.build.outcome }}" > STATUS
+          git init -q -b uilib-output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "UI Lib port results"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" uilib-output
