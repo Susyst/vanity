@@ -1712,6 +1712,7 @@ public class VanityClientGameTest implements FabricClientGameTest {
 		context.runOnClient(client -> {
 			VanityClient.config().packsAboveServer = new ArrayList<>(List.of("file/" + PACK));
 			client.getDownloadedPackSource().pushLocalPack(packId, zip);
+			client.getDownloadedPackSource().allowServerPacks(); // like saying yes to the server's pack prompt
 		});
 		context.waitFor(client -> client.getResourcePackRepository().getSelectedIds().stream().anyMatch(ServerPacks::isServerPack) && client.gui.overlay() == null, 20 * 120);
 		context.waitTicks(10);
