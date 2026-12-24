@@ -10,6 +10,13 @@ import net.minecraft.client.gui.screens.Screen;
 public final class UilibTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		try (var world = context.worldBuilder().create()) {
+			world.getConnection().waitForChunksRender();
+			this.pages(context);
+		}
+	}
+
+	private void pages(ClientGameTestContext context) {
 		context.setScreen(() -> {
 			try {
 				return (Screen) Class.forName("com.daqem.uilib.test.client.gui.TestScreen").getConstructor().newInstance();
