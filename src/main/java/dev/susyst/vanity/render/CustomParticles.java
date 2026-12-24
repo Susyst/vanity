@@ -31,9 +31,11 @@ public final class CustomParticles {
 	private static final int MAX_FRAMES = 64;
 
 	/** One of your particles: its id (file name), display name, texture and frame count. */
-	public record Entry(String id, String name, Identifier texture, int frames, SingleQuadParticle.Layer layer) {
+	public record Entry(String id, String name, Identifier texture, int frames, SingleQuadParticle.Layer layer, boolean user) {
 	}
 
+	/** Vanity's own drawn particles (assets/vanity/particle_art), listed before yours with ids starting "vanity.". */
+	private static final String[] BUILT_IN = {"sparkle", "heart", "snowflake", "petal", "bubble", "feather", "butterfly", "moon", "pixel"};
 	private static final List<Entry> PARTICLES = new ArrayList<>();
 	private static String lastScan = "";
 
@@ -73,7 +75,7 @@ public final class CustomParticles {
 						.sorted().limit(MAX_PARTICLES).forEach(files::add);
 			}
 
-			StringBuilder scan = new StringBuilder();
+			StringBuilder scan = new StringBuilder("v1;");
 			for (Path file : files) scan.append(file.getFileName()).append(Files.getLastModifiedTime(file).toMillis()).append(';');
 			if (scan.toString().equals(lastScan)) return;
 			lastScan = scan.toString();
@@ -81,11 +83,29 @@ public final class CustomParticles {
 			for (Entry entry : PARTICLES) UserTextures.release(client, entry.texture());
 			PARTICLES.clear();
 
+			for (String name : BUILT_IN) loadBuiltIn(client, name);
 			for (Path file : files) load(client, file);
-			LOGGER.info("Vanity: loaded {} custom particle(s) from {}", PARTICLES.size(), folder);
+			LOGGER.info("Vanity: loaded {} custom particle(s) from {}", PARTICLES.size() - BUILT_IN.length, folder);
 		} catch (IOException e) {
 			LOGGER.warn("Vanity: couldn't read custom particles from {}", folder, e);
 		}
+	}
+
+	private static void loadBuiltIn(Minecraft client, String name) {
+		try (InputStream in = CustomParticles.class.getResourceAsStream("/assets/vanity/particle_art/" + name + ".png")) {
+			if (in == null) throw new IOException("missing");
+			add(client, "vanity." + name, prettyName(name), NativeImage.read(in), false);
+		} catch (IOException | RuntimeException e) {
+			LOGGER.warn("Vanity: couldn't load built-in particle {}", name, e);
+		}
+	}
+
+	private static void add(Minecraft client, String id, String name, NativeImage image, boolean user) {
+		int frames = image.getHeight() / image.getWidth();
+		Identifier texture = Identifier.fromNamespaceAndPath("vanity", "textures/particle/user/" + id + ".png");
+		UserTextures.register(client, texture, image, "Vanity custom particle");
+		SingleQuadParticle.Layer layer = new SingleQuadParticle.Layer(true, texture, SingleQuadParticle.Layer.TRANSLUCENT.pipelineProvider());
+		PARTICLES.add(new Entry(id, name, texture, frames, layer, user));
 	}
 
 	private static void load(Minecraft client, Path file) {
@@ -104,16 +124,13 @@ public final class CustomParticles {
 				return;
 			}
 
-			Identifier texture = Identifier.fromNamespaceAndPath("vanity", "textures/particle/user/" + id + ".png");
-			UserTextures.register(client, texture, image, "Vanity custom particle");
-			SingleQuadParticle.Layer layer = new SingleQuadParticle.Layer(true, texture, SingleQuadParticle.Layer.TRANSLUCENT.pipelineProvider());
-			PARTICLES.add(new Entry(id, prettyName(stem), texture, height / width, layer));
+			add(client, id, prettyName(stem), image, true);
 		} catch (IOException | RuntimeException e) {
 			LOGGER.warn("Vanity: couldn't load custom particle {}", file, e);
 		}
 	}
 
-	private static String prettyName(String stem) {
+	static String prettyName(String stem) {
 		String spaced = stem.replace('_', ' ').replace('-', ' ').trim();
 		return spaced.isEmpty() ? stem : Character.toUpperCase(spaced.charAt(0)) + spaced.substring(1);
 	}

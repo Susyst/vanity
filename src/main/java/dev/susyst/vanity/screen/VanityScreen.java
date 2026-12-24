@@ -34,7 +34,10 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
 
 import dev.susyst.vanity.VanityClient;
+import dev.susyst.vanity.config.Accessory;
 import dev.susyst.vanity.config.ArmorSet;
+import dev.susyst.vanity.config.Cosmetics;
+import dev.susyst.vanity.config.RuneFade;
 import dev.susyst.vanity.config.CosmeticSlot;
 import dev.susyst.vanity.config.GlintMode;
 import dev.susyst.vanity.config.Rune;
@@ -60,6 +63,8 @@ import dev.susyst.vanity.render.CombatParticles;
 import dev.susyst.vanity.render.SwingTrails;
 import dev.susyst.vanity.render.CustomArmors;
 import dev.susyst.vanity.render.CustomParticles;
+import dev.susyst.vanity.render.PictureShapes;
+import dev.susyst.vanity.render.WeaponSkins;
 import dev.susyst.vanity.render.ItemSkins;
 import dev.susyst.vanity.render.VanityCosmetics;
 
@@ -85,6 +90,10 @@ public final class VanityScreen extends Screen {
 		TRIM("Trim"),
 		DESIGN("Design"),
 		RUNE("Rune"),
+		/** Rune motion and your folders; opened with More on the Rune page. */
+		RUNE_MORE("Rune"),
+		/** 3D cosmetics: hat, face, back and pet. */
+		EXTRAS("Extras"),
 		OUTFITS("Outfits"),
 		/** Held-item skins; opened with the Hand tab, not a page tab. */
 		HAND("Skins"),
@@ -102,7 +111,7 @@ public final class VanityScreen extends Screen {
 		}
 
 		boolean hasTab() {
-			return !this.isHand();
+			return !this.isHand() && this != RUNE_MORE;
 		}
 
 		boolean isHand() {
@@ -140,6 +149,7 @@ public final class VanityScreen extends Screen {
 	/** The page to go back to when leaving the Hand tab. */
 	private Page lastPage = Page.LOOK;
 	private int skinIndex;
+	private Accessory.Spot spot = Accessory.Spot.HAT;
 
 	private final List<GlassButton> slotTabs = new ArrayList<>();
 	private GlassButton allTab;
@@ -287,8 +297,8 @@ public final class VanityScreen extends Screen {
 				case STYLE -> target.copyStyleFrom(source);
 				case TRIM -> target.copyTrimFrom(source);
 				case DESIGN -> target.copyDesignFrom(source);
-				case RUNE -> target.rune = source.rune.copy();
-				case OUTFITS, HAND, EFFECTS, SWING, ABILITIES -> {
+				case RUNE, RUNE_MORE -> target.rune = source.rune.copy();
+				case OUTFITS, EXTRAS, HAND, EFFECTS, SWING, ABILITIES -> {
 				}
 			}
 		}
@@ -530,8 +540,54 @@ public final class VanityScreen extends Screen {
 	private List<Option> runeShapeOptions() {
 		List<Option> list = new ArrayList<>();
 		list.add(Option.of(this.all ? "Per piece" : "Auto (" + RuneShape.defaultFor(this.selected).label + ")"));
-		for (RuneShape shape : RuneShape.values()) list.add(Option.of(shape.label));
+		for (RuneShape shape : RuneShape.values()) if (shape != RuneShape.PICTURE) list.add(Option.of(shape.label));
+		for (PictureShapes.Shape picture : PictureShapes.all()) list.add(Option.of("Yours: " + picture.name()));
 		return list;
+	}
+
+	private void pickRuneShape(int index) {
+		Rune rune = this.rune();
+		int builtIn = RuneShape.PICTURE.ordinal();
+
+		if (index <= builtIn) {
+			rune.shape = index == 0 ? null : RuneShape.values()[index - 1];
+			return;
+		}
+
+		List<PictureShapes.Shape> pictures = PictureShapes.all();
+		if (index - 1 - builtIn >= pictures.size()) return;
+		rune.shape = RuneShape.PICTURE;
+		rune.picture = pictures.get(index - 1 - builtIn).id();
+	}
+
+	private int runeShapeIndex() {
+		Rune rune = this.rune();
+		if (rune.shape == null) return 0;
+		if (rune.shape != RuneShape.PICTURE) return rune.shape.ordinal() + 1;
+		int index = PictureShapes.indexOf(rune.picture);
+		return index < 0 ? 0 : RuneShape.PICTURE.ordinal() + 1 + index;
+	}
+
+	/** The cosmetic spot being edited. */
+	private Cosmetics.Piece piece() {
+		return config().cosmetics.get(this.spot);
+	}
+
+	private void cosmeticDropdown(Accessory.Spot spot, int x, int y, int w) {
+		List<Accessory> list = Accessory.in(spot);
+		this.dropdown(Page.EXTRAS, x, y, w, spot.label, () -> {
+			List<Option> options = new ArrayList<>();
+			options.add(Option.of("None"));
+			for (Accessory accessory : list) options.add(Option.of(accessory.label));
+			return options;
+		}, () -> list.indexOf(config().cosmetics.get(spot).item) + 1, index -> {
+			this.spot = spot;
+			Cosmetics.Piece piece = config().cosmetics.get(spot);
+			Accessory picked = index == 0 ? null : list.get(index - 1);
+			// A new cosmetic starts in its own colors
+			if (piece.item != picked) piece.color = -1;
+			piece.item = picked;
+		});
 	}
 
 	/** None, the built-in effects, then your own particles from config/vanity/particles. */
@@ -542,7 +598,7 @@ public final class VanityScreen extends Screen {
 			if (effect == RuneEffect.CUSTOM) continue;
 			options.add(effect.colorable ? new Option(effect.label, this.rune().color) : Option.of(effect.label));
 		}
-		for (CustomParticles.Entry particle : CustomParticles.all()) options.add(Option.of("Yours: " + particle.name()));
+		for (CustomParticles.Entry particle : CustomParticles.all()) options.add(Option.of(particle.user() ? "Yours: " + particle.name() : particle.name()));
 		return options;
 	}
 
@@ -581,6 +637,13 @@ public final class VanityScreen extends Screen {
 				Component.literal("Your particle folder"), Component.literal("Add <name>.png (16x16 is plenty), see README.txt. Reopen the wardrobe to pick it."));
 	}
 
+	private void openShapeFolder() {
+		PictureShapes.reload();
+		com.mojang.blaze3d.Blaze3D.openPath(PictureShapes.folder());
+		net.minecraft.client.gui.components.toasts.SystemToast.addOrUpdate(this.minecraft.gui.toastManager(), new net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId(6000L),
+				Component.literal("Your shape folder"), Component.literal("Add <name>.png (16x16 to 64x64), see README.txt. Reopen the wardrobe to pick it."));
+	}
+
 	// ---- layout ----
 
 	@Override
@@ -588,6 +651,7 @@ public final class VanityScreen extends Screen {
 		// Pick up armor and particle PNGs added since last time
 		CustomArmors.reloadUserArmors(this.minecraft);
 		CustomParticles.reload(this.minecraft);
+		PictureShapes.reload();
 		this.initialized = false;
 		this.menu = null;
 		this.slotTabs.clear();
@@ -633,11 +697,19 @@ public final class VanityScreen extends Screen {
 		// Page tabs
 		y += step;
 		Page[] pages = java.util.Arrays.stream(Page.values()).filter(Page::hasTab).toArray(Page[]::new);
-		int pageW = this.panelW / pages.length;
+		// Each tab is as wide as its name plus an equal share of the space left
+		int textW = 0;
+		for (Page p : pages) textW += this.font.width(p.label);
+		float spare = Math.max(0, this.panelW - textW) / (float) pages.length;
+		float tabX = this.panelX;
 
 		for (int i = 0; i < pages.length; i++) {
 			Page p = pages[i];
-			this.pageTabs.put(p, this.button(null, this.panelX + i * pageW, y, pageW, p.label, GlassButton.Style.TAB, () -> this.page = p));
+			float tabEnd = tabX + this.font.width(p.label) + spare;
+			int left = Math.round(tabX);
+			int right = Math.round(tabEnd);
+			tabX = tabEnd;
+			this.pageTabs.put(p, this.button(null, left, y, right - left, p.label, GlassButton.Style.TAB, () -> this.page = p));
 		}
 
 		// On the Hand tab the page tabs are Skins, Hit & kill, Swing and Abilities
@@ -801,8 +873,7 @@ public final class VanityScreen extends Screen {
 		// ---- Rune ----
 		this.dropdown(Page.RUNE, this.panelX, r0, halfW, "Effect", this::runeEffectOptions, this::runeEffectIndex, this::pickRuneEffect);
 		this.dropdown(Page.RUNE, this.panelX + halfW + GAP, r0, halfW, "Shape", this::runeShapeOptions,
-				() -> this.rune().shape == null ? 0 : this.rune().shape.ordinal() + 1,
-				index -> this.rune().shape = index == 0 ? null : RuneShape.values()[index - 1]);
+				this::runeShapeIndex, this::pickRuneShape);
 
 		IntConsumer setRuneColor = color -> {
 			Rune rune = this.rune();
@@ -832,8 +903,44 @@ public final class VanityScreen extends Screen {
 				index -> this.rune().react = RuneReaction.values()[index])
 				.setTooltip(tip("Hit: a burst when you take damage. Sprint: twice as dense, bigger and faster while sprinting."));
 		this.copyToAllButton(Page.RUNE, this.panelX + sixthW + GAP, r4, thirdW - sixthW - GAP, "To all", "rune", s -> s.rune = this.rune().copy());
-		this.button(Page.RUNE, x3, r4, thirdW, "Particles…", this::openParticleFolder)
+		this.button(Page.RUNE, x3, r4, thirdW, "More ▸", () -> this.page = Page.RUNE_MORE)
+				.setTooltip(tip("Move, scale, spin and fade the particles, and add your own particles and shapes"));
+
+		// ---- Rune: more ----
+		this.slider(Page.RUNE_MORE, this.panelX, r0, thirdW, "Rise", -1.0, 1.0, 0.1, "%.1f", s -> s.rune.rise, (s, v) -> s.rune.rise = v)
+				.setTooltip(tip("Particles drift up, or down below 0"));
+		this.slider(Page.RUNE_MORE, x2, r0, thirdW, "Spread", 0.0, 1.0, 0.1, "%.1f", s -> s.rune.spread, (s, v) -> s.rune.spread = v)
+				.setTooltip(tip("Scatter particles around the shape"));
+		GlassButton fade = this.dropdown(Page.RUNE_MORE, x3, r0, thirdW, "", () -> enumOptions(RuneFade.values(), f -> f.label), () -> this.rune().fade.ordinal(),
+				index -> this.rune().fade = RuneFade.values()[index]);
+		this.slider(Page.RUNE_MORE, this.panelX, r1, halfW, "Shape size", 0.5, 2.0, 0.1, "%.1fx", s -> s.rune.shapeSize, (s, v) -> s.rune.shapeSize = v);
+		this.slider(Page.RUNE_MORE, this.panelX + halfW + GAP, r1, halfW, "Shape height", -1.0, 1.0, 0.1, "%.1f", s -> s.rune.shapeHeight, (s, v) -> s.rune.shapeHeight = v);
+		ValueSlider spin = this.slider(Page.RUNE_MORE, this.panelX, r2, halfW, "Spin", -1.0, 1.0, 0.1, "%.1f", s -> s.rune.spin, (s, v) -> s.rune.spin = v);
+		ValueSlider grow = this.slider(Page.RUNE_MORE, this.panelX + halfW + GAP, r2, halfW, "Grow", -1.0, 1.0, 0.1, "%.1f", s -> s.rune.grow, (s, v) -> s.rune.grow = v);
+		for (AbstractWidget widget : List.of(fade, spin, grow)) {
+			widget.setTooltip(tip("Works with drawn effects: Sparkle, Heart, Butterfly and the others at the end of the Effect list, and your own"));
+			this.sync(() -> widget.active = this.rune().effect == RuneEffect.CUSTOM);
+		}
+		this.button(Page.RUNE_MORE, this.panelX, r3, halfW, "Your particles…", this::openParticleFolder)
 				.setTooltip(tip("Draw your own particle: put PNGs in config/vanity/particles, then pick them under Effect. A tall image of square frames is animated."));
+		this.button(Page.RUNE_MORE, this.panelX + halfW + GAP, r3, halfW, "Your shapes…", this::openShapeFolder)
+				.setTooltip(tip("Draw your own shape: put PNGs in config/vanity/shapes, then pick them under Shape. Every pixel becomes a particle behind your back."));
+		this.button(Page.RUNE_MORE, this.panelX, r4, halfW, "◂ Back", () -> this.page = Page.RUNE);
+		this.button(Page.RUNE_MORE, this.panelX + halfW + GAP, r4, halfW, "Reset", () -> this.rune().resetMotion()).setTooltip(tip("Reset everything on this page"));
+
+		// ---- Extras (3D cosmetics) ----
+		this.cosmeticDropdown(Accessory.Spot.HAT, this.panelX, r0, halfW);
+		this.cosmeticDropdown(Accessory.Spot.FACE, this.panelX + halfW + GAP, r0, halfW);
+		this.cosmeticDropdown(Accessory.Spot.BACK, this.panelX, r1, halfW);
+		this.cosmeticDropdown(Accessory.Spot.PET, this.panelX + halfW + GAP, r1, halfW);
+		this.colorRow(Page.EXTRAS, r2, () -> this.piece().shownColor(), color -> this.piece().color = color);
+		this.dropdown(Page.EXTRAS, this.panelX, r3, thirdW, "Edit", () -> enumOptions(Accessory.Spot.values(), p -> p.label), () -> this.spot.ordinal(),
+				index -> this.spot = Accessory.Spot.values()[index]).setTooltip(tip("Which one the color and sliders change"));
+		this.slider(Page.EXTRAS, x2, r3, thirdW, "Size", 0.5, 2.0, 0.1, "%.1fx", s -> this.piece().size, (s, v) -> this.piece().size = v);
+		this.slider(Page.EXTRAS, x3, r3, thirdW, "Height", -8.0, 8.0, 0.5, "%.1f", s -> this.piece().height, (s, v) -> this.piece().height = v);
+		this.hexBox(Page.EXTRAS, this.panelX, r4, thirdW, () -> this.piece().shownColor(), color -> this.piece().color = color);
+		this.slider(Page.EXTRAS, x2, r4, thirdW, "Forward", -8.0, 8.0, 0.5, "%.1f", s -> this.piece().forward, (s, v) -> this.piece().forward = v);
+		this.button(Page.EXTRAS, x3, r4, thirdW, "Reset", () -> this.piece().resetStyle()).setTooltip(tip("Back to this cosmetic's own color, size and place"));
 
 		// ---- Outfits ----
 		this.dropdown(Page.OUTFITS, this.panelX, r0, this.panelW, "Outfit", "Not saved", this::outfitOptions,
@@ -967,7 +1074,22 @@ public final class VanityScreen extends Screen {
 		this.hintY.put(Page.ABILITIES, r4 + 2);
 
 		// ---- Hand (held-item skins) ----
-		this.dropdown(Page.HAND, this.panelX, r0, this.panelW, "Skin", "None yet", this::skinOptions, () -> config().itemSkins.isEmpty() ? 0 : this.skinIndex,
+		this.dropdown(Page.HAND, this.panelX + halfW + GAP, r0, halfW, "Design", "Other", () -> {
+			List<Option> options = new ArrayList<>();
+			options.add(Option.of("None"));
+			for (WeaponSkins.Design design : WeaponSkins.ALL) options.add(Option.of(design.name()));
+			return options;
+		}, () -> {
+			ItemSkin skin = this.skin();
+			if (skin == null || skin.look().isEmpty()) return 0;
+			int index = skin.lookStack == null ? WeaponSkins.indexOf(skin.lookItem) : -1;
+			return index < 0 ? -1 : index + 1;
+		}, index -> {
+			// No skin yet: make one for what you're holding
+			if (this.skin() == null && index > 0 && this.minecraft.player != null) this.newSkinFor(this.minecraft.player.getMainHandItem());
+			if (this.skin() != null) this.skin().setLook(index == 0 ? "" : WeaponSkins.ALL.get(index - 1).lookId());
+		}).setTooltip(tip("Vanity's own weapon designs. With no skin picked, it makes one for the item you're holding."));
+		this.dropdown(Page.HAND, this.panelX, r0, halfW, "Skin", "None yet", this::skinOptions, () -> config().itemSkins.isEmpty() ? 0 : this.skinIndex,
 				index -> this.skinIndex = index).setTooltip(tip("Your item skins: pick one to edit it"));
 
 		GlassButton newSkin = this.button(Page.HAND, this.panelX, r1, halfW, "New skin...", () -> this.openPicker("Pick the item to give a skin", this::newSkinFor));
@@ -1113,7 +1235,7 @@ public final class VanityScreen extends Screen {
 		}
 
 		for (Map.Entry<Page, GlassButton> entry : this.pageTabs.entrySet()) {
-			entry.getValue().selected = entry.getKey() == this.page;
+			entry.getValue().selected = entry.getKey() == this.page || entry.getKey() == Page.RUNE && this.page == Page.RUNE_MORE;
 			entry.getValue().setVisible(!hand);
 		}
 
@@ -1560,6 +1682,8 @@ public final class VanityScreen extends Screen {
 			case STYLE -> this.hint(graphics, this.all ? "Editing all four pieces at once." : "Dye works on leather looks. Also styles your real armor.");
 			case TRIM -> this.hint(graphics, this.all ? "Editing all four pieces at once." : "Also on inventory icons. Texture packs apply.");
 			case DESIGN -> this.hint(graphics, this.all ? "Editing all four pieces at once." : "Up to 3 patterns in any color, over your armor.");
+			case RUNE_MORE, EXTRAS -> {
+			}
 			case RUNE -> this.hint(graphics, this.all ? "Editing all four pieces at once." : "Particles only you see. Press F5 to look at them.");
 			case OUTFITS -> this.hint(graphics, "Press " + VanityClient.nextOutfitKeyName() + " in game to switch outfits.");
 			case HAND -> this.handStatus(graphics);

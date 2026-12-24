@@ -31,6 +31,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 
 import dev.susyst.vanity.render.CustomArmors;
+import dev.susyst.vanity.render.WeaponSkins;
 
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -60,6 +61,8 @@ public final class VanityConfig {
 	public SlotSettings chest = new SlotSettings();
 	public SlotSettings legs = new SlotSettings();
 	public SlotSettings feet = new SlotSettings();
+	/** 3D cosmetics: hat, face, back and pet. */
+	public Cosmetics cosmetics = new Cosmetics();
 	/** Saved outfits, switched with the Next outfit key. */
 	public List<Outfit> outfits = new ArrayList<>();
 	/** Index of the outfit worn or saved last, or -1. */
@@ -164,6 +167,8 @@ public final class VanityConfig {
 			this.get(slot).sanitize();
 		}
 
+		if (this.cosmetics == null) this.cosmetics = new Cosmetics();
+		this.cosmetics.sanitize();
 		if (this.outfits == null) this.outfits = new ArrayList<>();
 		this.outfits.removeIf(java.util.Objects::isNull);
 		while (this.outfits.size() > MAX_OUTFITS) this.outfits.removeLast();
@@ -237,6 +242,7 @@ public final class VanityConfig {
 	 * and its name, so texture packs and mods that texture SkyBlock items by id show it, even if you don't own one.
 	 */
 	public static ItemStack resolveLook(String text, Item base) {
+		if (WeaponSkins.isWeaponId(text)) return WeaponSkins.stack(text);
 		if (CustomArmors.isCustomId(text)) return CustomArmors.stack(text, base);
 		ItemStack plain = resolveItem(text);
 		if (!plain.isEmpty()) return plain;

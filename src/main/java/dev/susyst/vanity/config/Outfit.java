@@ -7,6 +7,8 @@ public final class Outfit {
 	public SlotSettings chest = new SlotSettings();
 	public SlotSettings legs = new SlotSettings();
 	public SlotSettings feet = new SlotSettings();
+	/** The 3D cosmetics, or null in outfits saved before Vanity had them (those leave your cosmetics alone). */
+	public Cosmetics cosmetics;
 	/** Servers and worlds (see {@code ServerKeys}) where this outfit is put on automatically when you join. */
 	public java.util.List<String> servers = new java.util.ArrayList<>();
 
@@ -23,6 +25,7 @@ public final class Outfit {
 		this.chest = config.chest.copy();
 		this.legs = config.legs.copy();
 		this.feet = config.feet.copy();
+		this.cosmetics = config.cosmetics.copy();
 	}
 
 	/** Puts a copy of this outfit's settings into the config. */
@@ -31,6 +34,7 @@ public final class Outfit {
 		config.chest = this.chest.copy();
 		config.legs = this.legs.copy();
 		config.feet = this.feet.copy();
+		if (this.cosmetics != null) config.cosmetics = this.cosmetics.copy();
 	}
 
 	void sanitize() {
@@ -42,6 +46,7 @@ public final class Outfit {
 		if (this.feet == null) this.feet = new SlotSettings();
 		if (this.servers == null) this.servers = new java.util.ArrayList<>();
 		this.servers.removeIf(key -> key == null || key.isBlank());
+		if (this.cosmetics != null) this.cosmetics.sanitize();
 		this.head.sanitize();
 		this.chest.sanitize();
 		this.legs.sanitize();

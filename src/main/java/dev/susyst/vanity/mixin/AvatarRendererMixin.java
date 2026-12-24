@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.world.entity.Avatar;
 
 import dev.susyst.vanity.VanityClient;
+import dev.susyst.vanity.render.Accessories;
 import dev.susyst.vanity.render.CatharsisCompat;
 import dev.susyst.vanity.render.ItemSkins;
 import dev.susyst.vanity.render.VanityCosmetics;
@@ -44,6 +45,7 @@ public abstract class AvatarRendererMixin<AvatarlikeEntity extends Avatar & Clie
 		}
 
 		VanityCosmetics.extract(data, state, entity, this.vanity$itemModelResolver);
+		Accessories.extract(data.accessories, entity, this.vanity$itemModelResolver);
 		CatharsisCompat.refresh(entity, state, data.shown);
 		if (VanityClient.config().enabled) ItemSkins.applyToHands(state, entity, this.vanity$itemModelResolver);
 	}

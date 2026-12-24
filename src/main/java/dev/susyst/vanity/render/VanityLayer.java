@@ -204,6 +204,7 @@ public final class VanityLayer extends RenderLayer<AvatarRenderState, PlayerMode
 		if (data == null) return;
 
 		PlayerModel model = this.getParentModel();
+		Accessories.submit(data.accessories, model, poseStack, submitNodeCollector, lightCoords, state);
 
 		for (CosmeticSlot slot : CosmeticSlot.values()) {
 			int i = slot.ordinal();

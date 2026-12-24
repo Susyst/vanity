@@ -7,7 +7,21 @@ public enum RuneShape {
 	SPIRAL("Spiral"),
 	WINGS("Wings"),
 	AURA("Aura"),
-	TRAIL("Trail");
+	TRAIL("Trail"),
+	HEART("Heart"),
+	STAR("Star"),
+	MOON("Moon"),
+	INFINITY("Infinity"),
+	BUTTERFLY("Butterfly"),
+	CROWN("Crown"),
+	TORNADO("Tornado"),
+	SCANNER("Rising ring"),
+	GALAXY("Galaxy"),
+	MAGIC_CIRCLE("Magic circle"),
+	SPHERE("Sphere"),
+	CUBE("Cube"),
+	/** Your own picture from config/vanity/shapes. */
+	PICTURE("Yours");
 
 	public final String label;
 

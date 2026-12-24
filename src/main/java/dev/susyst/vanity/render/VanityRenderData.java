@@ -28,6 +28,9 @@ public final class VanityRenderData {
 	/** The custom armor shown in each slot (for its glow), or null. */
 	public final CustomArmors.Armor[] custom = new CustomArmors.Armor[CosmeticSlot.values().length];
 
+	/** The 3D cosmetics to draw. */
+	public final Accessories.Data accessories = new Accessories.Data();
+
 	public VanityRenderData() {
 		Arrays.fill(this.armor, ItemStack.EMPTY);
 		Arrays.fill(this.opacity, 1.0F);
@@ -40,6 +43,7 @@ public final class VanityRenderData {
 	}
 
 	public void clear() {
+		this.accessories.clear();
 		Arrays.fill(this.active, false);
 		Arrays.fill(this.designs, new TrimLayer[0]);
 		Arrays.fill(this.armor, ItemStack.EMPTY);

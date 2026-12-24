@@ -50,6 +50,11 @@ import net.minecraft.world.InteractionHand;
 import dev.susyst.vanity.render.CustomArmors;
 import dev.susyst.vanity.render.PackArmor;
 import dev.susyst.vanity.render.CatharsisCompat;
+import dev.susyst.vanity.config.Accessory;
+import dev.susyst.vanity.config.Outfit;
+import dev.susyst.vanity.config.RuneFade;
+import dev.susyst.vanity.render.Accessories;
+import dev.susyst.vanity.render.PictureShapes;
 import dev.susyst.vanity.render.CustomParticles;
 import dev.susyst.vanity.ServerPacks;
 import dev.susyst.vanity.render.VanityParticle;
@@ -198,6 +203,8 @@ public class VanityClientGameTest implements FabricClientGameTest {
 			testCatharsisCompat(context, singleplayer);
 			testWardrobeReopens(context);
 			testCustomParticles(context);
+			testExtras(context, singleplayer);
+			testRuneShapes(context);
 			testServerPackOrder(context);
 			testAutoOutfit(context);
 		}
@@ -1782,6 +1789,129 @@ public class VanityClientGameTest implements FabricClientGameTest {
 		});
 		context.waitFor(client -> client.gui.overlay() == null, 20 * 120);
 		context.waitTicks(5);
+	}
+
+	/** 3D cosmetics are drawn, saved in outfits and shown in the wardrobe; weapon designs work as item skins. */
+	private static void testExtras(ClientGameTestContext context, TestSingleplayerContext singleplayer) {
+		singleplayer.getServer().runCommand("clear @a");
+		singleplayer.getServer().runCommand("item replace entity @a hotbar.0 with minecraft:diamond_sword");
+		singleplayer.getServer().runCommand("item replace entity @a hotbar.1 with minecraft:stick");
+		context.waitTicks(10);
+		context.runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+
+		List<List<Accessory>> looks = new ArrayList<>();
+		for (int i = 0; i < 11; i++) {
+			List<Accessory> look = new ArrayList<>();
+			for (Accessory.Spot spot : Accessory.Spot.values()) {
+				List<Accessory> list = Accessory.in(spot);
+				look.add(list.get(i % list.size()));
+			}
+			looks.add(look);
+		}
+
+		for (int i = 0; i < looks.size(); i++) {
+			List<Accessory> look = looks.get(i);
+			context.runOnClient(client -> {
+				faceForward(client);
+				client.player.getInventory().setSelectedSlot(1);
+				for (Accessory accessory : look) {
+					VanityClient.config().cosmetics.get(accessory.spot).resetStyle();
+					VanityClient.config().cosmetics.get(accessory.spot).item = accessory;
+				}
+				Accessories.Data data = liveData(client).accessories;
+				for (Accessory accessory : look) check(!data.models[accessory.spot.ordinal()].isEmpty(), accessory + " should have a model");
+			});
+			cleanView(context);
+			setCamera(context, CameraType.THIRD_PERSON_FRONT);
+			context.waitTicks(3);
+			context.takeScreenshot("42_extras_" + i + "_front");
+			if (i < 6) {
+				setCamera(context, CameraType.THIRD_PERSON_BACK);
+				context.waitTicks(3);
+				context.takeScreenshot("42_extras_" + i + "_back");
+			}
+		}
+
+		context.runOnClient(client -> {
+			VanityConfig config = VanityClient.config();
+			config.cosmetics.hat.color = 0x36C8F0;
+			Outfit outfit = Outfit.capture("Extras", config);
+			Accessory hat = config.cosmetics.hat.item;
+			config.cosmetics.hat.item = null;
+			outfit.wear(config);
+			check(config.cosmetics.hat.item == hat && config.cosmetics.hat.color == 0x36C8F0, "Outfits should keep cosmetics");
+			config.save();
+			check(VanityConfig.load().cosmetics.hat.item == hat, "Cosmetics should be saved");
+		});
+		context.setScreen(() -> new VanityScreen(CosmeticSlot.HEAD, VanityScreen.Page.EXTRAS));
+		context.waitTicks(5);
+		context.takeScreenshot("43a_extras_page");
+		context.setScreen(() -> null);
+
+		// Weapon designs
+		context.runOnClient(client -> {
+			VanityConfig config = VanityClient.config();
+			for (Accessory.Spot spot : Accessory.Spot.values()) config.cosmetics.get(spot).item = null;
+			client.player.getInventory().setSelectedSlot(0);
+			config.itemSkins.clear();
+			config.itemSkins.add(ItemSkins.create(client.player.getInventory().getItem(0)));
+		});
+		for (String id : List.of("crystal_greatsword", "void_reaper", "katana", "storm_hammer")) {
+			context.runOnClient(client -> {
+				ItemSkin skin = VanityClient.config().itemSkins.get(0);
+				skin.setLook("weapon:" + id);
+				check(!skin.look().isEmpty(), id + " should be a look");
+			});
+			setCamera(context, CameraType.THIRD_PERSON_FRONT);
+			context.waitTicks(12);
+			context.takeScreenshot("43b_weapon_" + id);
+			setCamera(context, CameraType.FIRST_PERSON);
+			context.waitTicks(12);
+			context.takeScreenshot("43c_weapon_" + id + "_first_person");
+		}
+		context.setScreen(VanityScreen::hand);
+		context.waitTicks(5);
+		context.takeScreenshot("43d_hand_page_designs");
+		context.setScreen(() -> null);
+		context.runOnClient(client -> VanityClient.config().itemSkins.clear());
+	}
+
+	/** Every rune shape draws, pictures included, and the motion page fits. */
+	private static void testRuneShapes(ClientGameTestContext context) {
+		setCamera(context, CameraType.THIRD_PERSON_BACK);
+		cleanView(context);
+		context.runOnClient(client -> {
+			PictureShapes.reload();
+			check(PictureShapes.find("bat") != null && PictureShapes.find("smile") != null, "The example shapes should load, got " + PictureShapes.all().size());
+			for (CosmeticSlot slot : CosmeticSlot.values()) VanityClient.config().get(slot).rune.enabled = false;
+			faceForward(client);
+		});
+
+		for (RuneShape shape : RuneShape.values()) {
+			if (shape.ordinal() <= RuneShape.TRAIL.ordinal()) continue;
+			context.runOnClient(client -> {
+				Rune r = VanityClient.config().chest.rune;
+				rune(r, RuneEffect.CUSTOM, shape, 0xFF5FA0, 0.8F, 40);
+				r.particle = "vanity." + List.of("sparkle", "heart", "snowflake", "petal", "bubble", "feather", "butterfly", "moon", "pixel").get(shape.ordinal() % 9);
+				r.picture = "smile";
+				r.spin = 0.3F;
+				r.fade = RuneFade.IN_OUT;
+				VanityParticle.spawned = 0;
+			});
+			context.waitTicks(30);
+			context.runOnClient(client -> check(VanityParticle.spawned > 20, shape + " should spawn particles, got " + VanityParticle.spawned));
+			context.takeScreenshot("44_shape_" + shape.name().toLowerCase(java.util.Locale.ROOT));
+		}
+
+		context.setScreen(() -> new VanityScreen(CosmeticSlot.CHEST, VanityScreen.Page.RUNE_MORE));
+		context.waitTicks(5);
+		context.takeScreenshot("45_rune_more_page");
+		context.setScreen(() -> null);
+		context.runOnClient(client -> {
+			VanityClient.config().chest.rune.resetMotion();
+			VanityClient.config().chest.rune.enabled = false;
+		});
+		setCamera(context, CameraType.THIRD_PERSON_FRONT);
 	}
 
 	/** Hides the HUD, chat and toasts so the player is clearly visible in screenshots. */
