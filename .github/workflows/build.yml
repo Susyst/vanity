@@ -61,7 +61,8 @@ jobs:
               echo "== ${line}" >> api.txt
               unzip -l "$mcjar" | awk '{print $4}' | grep -F "${line#find:}" | grep -v '\$[0-9]' | head -200 >> api.txt
             else
-              javap -protected -cp "$mcjar" "$line" >> api.txt 2>&1 || echo "missing: $line" >> api.txt
+              if [[ "$line" == private:* ]]; then flags="-p"; line="${line#private:}"; else flags="-protected"; fi
+              javap $flags -cp "$mcjar" "$line" >> api.txt 2>&1 || echo "missing: $line" >> api.txt
             fi
           done
 
