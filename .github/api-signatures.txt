@@ -1,12 +1,17 @@
 # Class signatures (javap) written to api.txt on the build-output branch while porting.
 # Lines: a class name (public/protected members), "private:" plus a class name (all members), or "find:" plus part of a class path.
-private:net.minecraft.server.packs.repository.PackRepository
 private:net.minecraft.server.packs.repository.Pack
-private:net.minecraft.server.packs.repository.PackSelectionConfig
-private:net.minecraft.client.gui.screens.packs.PackSelectionModel
-private:net.minecraft.client.gui.screens.packs.PackSelectionModel$EntryBase
-private:net.minecraft.client.gui.screens.packs.PackSelectionModel$SelectedPackEntry
-private:net.minecraft.client.resources.server.DownloadedPackSource
-net.minecraft.client.Options
-find:screens/packs/
-find:resources/server/
+net.minecraft.server.packs.repository.Pack$Position
+net.minecraft.server.packs.repository.PackSource
+net.minecraft.server.packs.repository.RepositorySource
+net.minecraft.server.packs.PackSelectionConfig
+net.minecraft.server.packs.PackLocationInfo
+private:net.minecraft.server.packs.PathPackResources
+private:net.minecraft.server.packs.PathPackResources$PathResourcesSupplier
+net.minecraft.client.resources.ClientPackSource
+net.minecraft.client.particle.SingleQuadParticle
+net.minecraft.client.particle.Particle
+net.minecraft.client.renderer.item.ItemStackRenderState
+net.minecraft.client.renderer.item.ItemModelResolver
+find:server/packs/PathPack
+find:server/packs/Pack
