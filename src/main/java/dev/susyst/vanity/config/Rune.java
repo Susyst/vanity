@@ -6,7 +6,9 @@ public final class Rune {
 	public RuneEffect effect = RuneEffect.DUST;
 	/** Null means the slot's default shape. */
 	public RuneShape shape;
-	/** RGB color for dust. */
+	/** Your particle image (file name without .png in config/vanity/particles), for {@link RuneEffect#CUSTOM}. */
+	public String particle = "";
+	/** RGB color for dust, and the tint of your own particles (white keeps their colors). */
 	public int color = 0x5BD2FF;
 	/** Dust particle size, 0.5 to 3. */
 	public float size = 1.2F;
@@ -27,6 +29,7 @@ public final class Rune {
 		Rune copy = new Rune();
 		copy.enabled = this.enabled;
 		copy.effect = this.effect;
+		copy.particle = this.particle;
 		copy.shape = this.shape;
 		copy.color = this.color;
 		copy.size = this.size;
@@ -40,6 +43,7 @@ public final class Rune {
 	void sanitize() {
 		if (this.effect == null) this.effect = RuneEffect.DUST;
 		if (this.react == null) this.react = RuneReaction.BOTH;
+		if (this.particle == null) this.particle = "";
 		this.color &= 0xFFFFFF;
 		if (!Float.isFinite(this.size)) this.size = 1.2F;
 		this.size = Math.max(0.5F, Math.min(3.0F, this.size));

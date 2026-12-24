@@ -96,7 +96,7 @@ public final class RuneParticles {
 			double vy = y * speed * 0.55;
 			double vz = Math.sin(a) * r * speed;
 
-			Particle particle = client.particleEngine.createParticle(particle(rune, time, k, BURST_POINTS, 1.35F), cx + vx, cy + vy, cz + vz, 0, 0, 0);
+			Particle particle = spawn(client, rune, time, k, BURST_POINTS, 1.35F, cx + vx, cy + vy, cz + vz, 0, 0, 0);
 
 			if (particle != null) {
 				particle.setParticleSpeed(vx, vy, vz);
@@ -108,11 +108,21 @@ public final class RuneParticles {
 		return made;
 	}
 
+	/** One rune particle: a vanilla particle, or your own image for {@link RuneEffect#CUSTOM}. */
+	private static Particle spawn(Minecraft client, Rune rune, float time, int point, int points, float sizeScale, double x, double y, double z, double vx, double vy, double vz) {
+		if (rune.effect == RuneEffect.CUSTOM) {
+			Particle particle = CustomParticles.spawn(client, rune.particle, x, y, z, vx, vy, vz, rune.color, Math.min(4.0F, rune.size * sizeScale));
+			if (particle != null) return particle;
+		}
+
+		return client.particleEngine.createParticle(particle(rune, time, point, points, sizeScale), x, y, z, vx, vy, vz);
+	}
+
 	private static ParticleOptions particle(Rune rune, float time, int point, int points, float sizeScale) {
 		float size = Math.min(4.0F, rune.size * sizeScale);
 
 		return switch (rune.effect) {
-			case DUST -> new DustParticleOptions(rune.color, size);
+			case DUST, CUSTOM -> new DustParticleOptions(rune.color, size);
 			case RAINBOW -> new DustParticleOptions(Mth.hsvToRgb((time * 0.008F + (float) point / points) % 1.0F, 0.85F, 1.0F), size);
 			case FLAME -> ParticleTypes.FLAME;
 			case SOUL_FLAME -> ParticleTypes.SOUL_FIRE_FLAME;
@@ -225,7 +235,7 @@ public final class RuneParticles {
 			// Note particles use the x speed as their color
 			if (rune.effect == RuneEffect.MUSIC) vx = (double) k / points;
 
-			Particle particle = client.particleEngine.createParticle(particle(rune, time, k, points, boosted ? 1.3F : 1.0F), x, y, z, vx, vy, vz);
+			Particle particle = spawn(client, rune, time, k, points, boosted ? 1.3F : 1.0F, x, y, z, vx, vy, vz);
 
 			if (particle != null) {
 				// Boosted points are redrawn twice as often but last as long, so the shape is twice as dense

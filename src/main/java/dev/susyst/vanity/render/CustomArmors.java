@@ -18,7 +18,6 @@ import org.slf4j.LoggerFactory;
 import net.fabricmc.loader.api.FabricLoader;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -165,7 +164,7 @@ public final class CustomArmors {
 			if (scan.toString().equals(lastScan)) return;
 			lastScan = scan.toString();
 
-			for (Identifier texture : USER_TEXTURES) client.getTextureManager().release(texture);
+			for (Identifier texture : USER_TEXTURES) UserTextures.release(client, texture);
 			USER_TEXTURES.clear();
 			USER.clear();
 			USER_INFO.clear();
@@ -248,7 +247,7 @@ public final class CustomArmors {
 	}
 
 	private static void register(Minecraft client, Identifier id, NativeImage image) {
-		client.getTextureManager().register(id, new DynamicTexture(() -> "Vanity custom armor " + id, image));
+		UserTextures.register(client, id, image, "Vanity custom armor");
 		USER_TEXTURES.add(id);
 	}
 

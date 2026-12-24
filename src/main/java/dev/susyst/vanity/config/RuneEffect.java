@@ -19,7 +19,9 @@ public enum RuneEffect {
 	GLOW("Glow", false),
 	SOULS("Souls", false),
 	FIREFLIES("Fireflies", false),
-	SHINE("Shine", false);
+	SHINE("Shine", false),
+	/** A particle image you made, from config/vanity/particles ({@link Rune#particle}). */
+	CUSTOM("Yours", true);
 
 	public final String label;
 	/** Uses the rune's color and size (dust). Other effects use their own look. */

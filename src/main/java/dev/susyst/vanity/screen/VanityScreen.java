@@ -59,6 +59,7 @@ import dev.susyst.vanity.render.Abilities;
 import dev.susyst.vanity.render.CombatParticles;
 import dev.susyst.vanity.render.SwingTrails;
 import dev.susyst.vanity.render.CustomArmors;
+import dev.susyst.vanity.render.CustomParticles;
 import dev.susyst.vanity.render.ItemSkins;
 import dev.susyst.vanity.render.VanityCosmetics;
 
@@ -520,21 +521,60 @@ public final class VanityScreen extends Screen {
 		return list;
 	}
 
+	/** None, the built-in effects, then your own particles from config/vanity/particles. */
 	private List<Option> runeEffectOptions() {
 		List<Option> options = new ArrayList<>();
 		options.add(Option.of("None"));
 		for (RuneEffect effect : RuneEffect.values()) {
+			if (effect == RuneEffect.CUSTOM) continue;
 			options.add(effect.colorable ? new Option(effect.label, this.rune().color) : Option.of(effect.label));
 		}
+		for (CustomParticles.Entry particle : CustomParticles.all()) options.add(Option.of("Yours: " + particle.name()));
 		return options;
+	}
+
+	private int runeEffectIndex() {
+		Rune rune = this.rune();
+		if (!rune.enabled) return 0;
+		if (rune.effect != RuneEffect.CUSTOM) return rune.effect.ordinal() + 1;
+		int index = CustomParticles.indexOf(rune.particle);
+		return index < 0 ? 0 : RuneEffect.CUSTOM.ordinal() + 1 + index;
+	}
+
+	private void pickRuneEffect(int index) {
+		Rune rune = this.rune();
+		rune.enabled = index > 0;
+		if (index <= 0) return;
+
+		if (index <= RuneEffect.CUSTOM.ordinal()) {
+			rune.effect = RuneEffect.values()[index - 1];
+			return;
+		}
+
+		List<CustomParticles.Entry> particles = CustomParticles.all();
+		int custom = index - 1 - RuneEffect.CUSTOM.ordinal();
+		if (custom >= particles.size()) return;
+		// Your own colors show as drawn until you pick a tint
+		if (rune.effect != RuneEffect.CUSTOM) rune.color = 0xFFFFFF;
+		rune.effect = RuneEffect.CUSTOM;
+		rune.particle = particles.get(custom).id();
+	}
+
+	/** Opens config/vanity/particles in your file browser, with a note on what to put there. */
+	private void openParticleFolder() {
+		CustomParticles.reload(this.minecraft);
+		com.mojang.blaze3d.Blaze3D.openPath(CustomParticles.folder());
+		net.minecraft.client.gui.components.toasts.SystemToast.addOrUpdate(this.minecraft.gui.toastManager(), new net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId(6000L),
+				Component.literal("Your particle folder"), Component.literal("Add <name>.png (16x16 is plenty), see README.txt. Reopen the wardrobe to pick it."));
 	}
 
 	// ---- layout ----
 
 	@Override
 	protected void init() {
-		// Pick up armor PNGs added to config/vanity/armors since last time
+		// Pick up armor and particle PNGs added since last time
 		CustomArmors.reloadUserArmors(this.minecraft);
+		CustomParticles.reload(this.minecraft);
 		this.initialized = false;
 		this.menu = null;
 		this.slotTabs.clear();
@@ -746,10 +786,7 @@ public final class VanityScreen extends Screen {
 		this.copyToAllButton(Page.DESIGN, x3, r4, thirdW, "design", s -> s.copyDesignFrom(this.current()));
 
 		// ---- Rune ----
-		this.dropdown(Page.RUNE, this.panelX, r0, halfW, "Effect", this::runeEffectOptions, () -> this.rune().enabled ? this.rune().effect.ordinal() + 1 : 0, index -> {
-			this.rune().enabled = index > 0;
-			if (index > 0) this.rune().effect = RuneEffect.values()[index - 1];
-		});
+		this.dropdown(Page.RUNE, this.panelX, r0, halfW, "Effect", this::runeEffectOptions, this::runeEffectIndex, this::pickRuneEffect);
 		this.dropdown(Page.RUNE, this.panelX + halfW + GAP, r0, halfW, "Shape", this::runeShapeOptions,
 				() -> this.rune().shape == null ? 0 : this.rune().shape.ordinal() + 1,
 				index -> this.rune().shape = index == 0 ? null : RuneShape.values()[index - 1]);
@@ -782,6 +819,9 @@ public final class VanityScreen extends Screen {
 				index -> this.rune().react = RuneReaction.values()[index])
 				.setTooltip(tip("Hit: a burst when you take damage. Sprint: twice as dense, bigger and faster while sprinting."));
 		this.copyToAllButton(Page.RUNE, x3, r4, thirdW, "rune", s -> s.rune = this.rune().copy());
+		this.button(Page.RUNE, this.panelX, r4 + step, this.panelW, "Your particles…", this::openParticleFolder)
+				.setTooltip(tip("Draw your own particle: put PNGs in config/vanity/particles, then pick them under Effect. A tall image of square frames is animated."));
+		this.hintY.put(Page.RUNE, r4 + 2 * step + 2);
 
 		// ---- Outfits ----
 		this.dropdown(Page.OUTFITS, this.panelX, r0, this.panelW, "Outfit", "Not saved", this::outfitOptions,

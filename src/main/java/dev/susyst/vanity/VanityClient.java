@@ -41,6 +41,7 @@ import dev.susyst.vanity.mixin.AbstractContainerScreenAccessor;
 import dev.susyst.vanity.render.Abilities;
 import dev.susyst.vanity.render.CombatParticles;
 import dev.susyst.vanity.render.CustomArmors;
+import dev.susyst.vanity.render.CustomParticles;
 import dev.susyst.vanity.render.ItemSkins;
 import dev.susyst.vanity.render.RuneParticles;
 import dev.susyst.vanity.render.SwingTrails;
@@ -192,6 +193,7 @@ public final class VanityClient implements ClientModInitializer {
 
 		// Your own armor PNGs from config/vanity/armors
 		ClientLifecycleEvents.CLIENT_STARTED.register(CustomArmors::reloadUserArmors);
+		ClientLifecycleEvents.CLIENT_STARTED.register(CustomParticles::reload);
 
 		// Put on the outfit picked for this server or world
 		ClientPlayConnectionEvents.JOIN.register((listener, sender, client) -> client.execute(() -> AutoOutfits.onJoin(client)));
