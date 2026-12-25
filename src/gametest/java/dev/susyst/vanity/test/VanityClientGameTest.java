@@ -1676,6 +1676,7 @@ public class VanityClientGameTest implements FabricClientGameTest {
 				set(config.get(slot), "", FitMode.STRETCH);
 				config.get(slot).resetArmorStyle();
 				config.get(slot).rune.enabled = false;
+				config.get(slot).onlyWhenWorn = false; // earlier tests may leave the player without armor
 			}
 			rune(config.chest.rune, RuneEffect.CUSTOM, RuneShape.WINGS, 0xFFFFFF, 1.6F, 28);
 			config.chest.rune.particle = "pulse";
