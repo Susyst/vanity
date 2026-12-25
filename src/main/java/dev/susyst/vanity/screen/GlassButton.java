@@ -37,12 +37,12 @@ public final class GlassButton extends Button {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor g) {
+	protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
 		int x = this.getX();
 		int y = this.getY();
 		int w = this.getWidth();
 		int h = this.getHeight();
-		boolean hot = this.active && (this.isHovered() || this.isFocused());
+		boolean hot = this.active && this.isHoveredOrFocused();
 		int textColor = this.active ? Glass.TEXT : Glass.TEXT_OFF;
 
 		switch (this.style) {

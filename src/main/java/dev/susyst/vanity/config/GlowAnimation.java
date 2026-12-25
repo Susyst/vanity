@@ -28,7 +28,7 @@ public enum GlowAnimation {
 			case FLICKER -> {
 				// A few out-of-step waves, with short dips now and then
 				double n = 0.5 * Math.sin(t * 11.3) + 0.3 * Math.sin(t * 23.7 + 1.3) + 0.2 * Math.sin(t * 5.1 + 2.1);
-				yield (float) Math.clamp(0.75 + 0.35 * n, 0.25, 1.0);
+				yield (float) Mth.clamp(0.75 + 0.35 * n, 0.25, 1.0);
 			}
 		};
 	}

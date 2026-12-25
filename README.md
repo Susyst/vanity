@@ -1,6 +1,6 @@
 # Vanity
 
-Client-side armor looks for Minecraft **26.4.1** (Fabric). Wear diamond armor but show netherite, gold, leather or
+Client-side armor looks for Minecraft **26.3** (Fabric). Wear diamond armor but show netherite, gold, leather or
 any other armor, per slot or as a whole set. Your real armor and its protection don't change; only the look does.
 Enchantment shine and armor trims from the armor you're really wearing carry over to the new look.
 
@@ -8,7 +8,7 @@ Any other item or block can be worn too: it's fitted to the armor shape (glass i
 
 ## Use
 
-1. Install Fabric Loader 0.20.1+ and Fabric API for 26.4.1, then drop the Vanity jar into `mods/`.
+1. Install Fabric Loader 0.20.1+ and Fabric API for 26.3, then drop the Vanity jar into `mods/`.
 2. In game press **V** (rebindable under Controls → Vanity) to open the wardrobe.
 3. On the **Look** page, open **All slots look like** to change all four slots at once: Leather, Chainmail, Iron,
    Gold, Copper, Diamond or Netherite (**Real armor** turns it off).
@@ -132,10 +132,10 @@ Put PNGs in `config/vanity/particles` and pick them on the Rune page under Effec
 
 ## SkyBlock armor texture packs
 
-Old SkyBlock texture packs (1.8.9 OptiFine CIT, like FurfSky) don't work on 26.4.1: vanilla can retexture item icons, but
+Old SkyBlock texture packs (1.8.9 OptiFine CIT, like FurfSky) don't work on 26.3: vanilla can retexture item icons, but
 not the armor you wear. Vanity reads worn-armor textures in **Firmament's format**
 (`assets/firmskyblock/overrides/armor_models/*.json`), so packs made for Firmament, or converted with the tool below,
-show their armor on 26.4.1 on every player, armor stand and mob, not just you.
+show their armor on 26.3 on every player, armor stand and mob, not just you.
 
 - `"model": "ns:asset"` uses an equipment asset from the pack (`assets/ns/equipment/asset.json`).
 - `"layers": [{"identifier": "ns:name", "tint": true}, {"identifier": "ns:name", "suffix": "_overlay"}]` uses 1.8-style
@@ -145,7 +145,7 @@ show their armor on 26.4.1 on every player, armor stand and mob, not just you.
 
 Turn it off with `"packArmor": false` in `config/vanity.json`.
 
-**Converting a 1.8 CIT pack**: `python3 tools/convert_cit_armor.py OldPack.zip NewPack --zip NewPack.zip` makes a 26.4.1
+**Converting a 1.8 CIT pack**: `python3 tools/convert_cit_armor.py OldPack.zip NewPack --zip NewPack.zip` makes a 26.3
 pack. Icons become vanilla item model definitions (they pick the texture by SkyBlock id and dye color, no mod needed);
 worn armor becomes equipment assets plus Firmament-format files for Vanity. Pillow (`pip install pillow`) is optional
 and fixes odd PNG formats.

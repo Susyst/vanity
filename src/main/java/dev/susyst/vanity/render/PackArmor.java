@@ -450,7 +450,7 @@ public final class PackArmor {
 	/** The text with § color codes, the way 1.8 item names looked. */
 	private static String legacy(Component text) {
 		StringBuilder out = new StringBuilder();
-		text.visitUnbounded((style, string) -> {
+		text.visit((style, string) -> {
 			if (!string.isEmpty()) {
 				out.append(codes(style)).append(string);
 			}

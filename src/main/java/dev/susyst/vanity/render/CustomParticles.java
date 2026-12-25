@@ -104,7 +104,7 @@ public final class CustomParticles {
 		int frames = image.getHeight() / image.getWidth();
 		Identifier texture = Identifier.fromNamespaceAndPath("vanity", "textures/particle/user/" + id + ".png");
 		UserTextures.register(client, texture, image, "Vanity custom particle");
-		SingleQuadParticle.Layer layer = new SingleQuadParticle.Layer(true, texture, SingleQuadParticle.Layer.TRANSLUCENT.pipelineProvider());
+		SingleQuadParticle.Layer layer = new SingleQuadParticle.Layer(true, texture, SingleQuadParticle.Layer.TRANSLUCENT.pipeline());
 		PARTICLES.add(new Entry(id, name, texture, frames, layer, user));
 	}
 

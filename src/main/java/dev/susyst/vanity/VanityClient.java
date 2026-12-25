@@ -171,7 +171,7 @@ public final class VanityClient implements ClientModInitializer {
 
 			ScreenKeyboardEvents.allowKeyPress(screen).register((current, event) -> {
 				if (!grabKey.matches(event)) return true;
-				Slot slot = slotOf(((AbstractContainerScreenAccessor) current).vanity$hoveredSlot());
+				Slot slot = ((AbstractContainerScreenAccessor) current).vanity$hoveredSlot();
 				if (slot == null || !slot.hasItem()) return true;
 				grab(client, slot.getItem());
 				return false;
@@ -212,27 +212,5 @@ public final class VanityClient implements ClientModInitializer {
 				registrationHelper.register(new VanityLayer(avatarRenderer, armorModels, context.getEquipmentAssets()));
 			}
 		});
-	}
-
-	/** The inventory slot a slot widget shows (found once by its type, so it keeps working if the getter is renamed). */
-	private static java.lang.reflect.Method slotGetter;
-
-	private static Slot slotOf(Object widget) {
-		if (widget == null) return null;
-
-		try {
-			if (slotGetter == null) {
-				for (java.lang.reflect.Method method : widget.getClass().getMethods()) {
-					if (method.getParameterCount() == 0 && Slot.class.isAssignableFrom(method.getReturnType())) {
-						slotGetter = method;
-						break;
-					}
-				}
-			}
-
-			return slotGetter == null ? null : (Slot) slotGetter.invoke(widget);
-		} catch (ReflectiveOperationException | RuntimeException e) {
-			return null;
-		}
 	}
 }

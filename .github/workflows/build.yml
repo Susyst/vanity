@@ -130,7 +130,7 @@ jobs:
           mkdir -p test-mods
           for project in catharsis fabric-language-kotlin; do
             url=$(curl -fsS -G "https://api.modrinth.com/v2/project/$project/version" \
-              --data-urlencode 'game_versions=["26.4.1"]' --data-urlencode 'loaders=["fabric"]' \
+              --data-urlencode 'game_versions=["26.3"]' --data-urlencode 'loaders=["fabric"]' \
               | jq -r '[.[] | select(.version_type != "alpha")][0] | .version_number + " " + (.files | (map(select(.primary)) + .)[0].url)')
             echo "$project: $url"
             curl -fsSL -o "test-mods/$project.jar" "${url#* }"
@@ -182,7 +182,7 @@ jobs:
   # the in-game test passed, publish a GitHub release with the tested jar and changelog/<version>.md as notes.
   release:
     needs: [build, client_test]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/mc-26.3'
     runs-on: ubuntu-24.04
     steps:
       - name: checkout repository
@@ -221,6 +221,6 @@ jobs:
           gh release create "v$VERSION" "jars/vanity-$VERSION.jar" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "Vanity $VERSION for Minecraft 26.4.1" \
+            --title "Vanity ${VERSION%%+*} for Minecraft 26.3" \
             --notes-file "changelog/$VERSION.md" \
-            --latest
+            --latest=false

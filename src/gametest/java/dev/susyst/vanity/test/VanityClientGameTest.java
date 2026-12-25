@@ -1711,7 +1711,7 @@ public class VanityClientGameTest implements FabricClientGameTest {
 
 		try (java.util.zip.ZipOutputStream out = new java.util.zip.ZipOutputStream(Files.newOutputStream(zip))) {
 			out.putNextEntry(new java.util.zip.ZipEntry("pack.mcmeta"));
-			out.write("{\"pack\":{\"description\":\"Vanity test server pack\",\"min_format\":104,\"max_format\":104}}".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+			out.write("{\"pack\":{\"description\":\"Vanity test server pack\",\"min_format\":97,\"max_format\":97}}".getBytes(java.nio.charset.StandardCharsets.UTF_8));
 			out.closeEntry();
 		} catch (IOException e) {
 			throw new UncheckedIOException(e);

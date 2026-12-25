@@ -15,7 +15,8 @@
 		"LivingEntitySwingMixin",
 		"OptionsMixin",
 		"PackMixin",
-		"PackRepositoryMixin"
+		"PackRepositoryMixin",
+		"RenderTypeAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1
