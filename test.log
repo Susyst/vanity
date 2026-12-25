@@ -1,0 +1,1331 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: runClientGameTest
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :generateLog4jConfig
+> Task :acceptGameTestEula
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources
+> Task :processResources
+> Task :downloadAssets
+> Task :configureClientLaunch
+
+> Task :compileJava
+Note: /home/runner/work/vanity/vanity/src/main/java/dev/susyst/vanity/render/ItemSkins.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :classes
+> Task :compileGametestJava
+> Task :gametestClasses
+
+> Task :runClientGameTest
+[03:23:48] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.3 with Fabric Loader 0.20.1
+[03:23:48] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[03:23:48] [main/INFO] (FabricLoader) Loading 75 mods:
+	- catharsis 1.0.0-beta.23
+	   |-- me_owdding_cats 1.0.0-beta.1
+	   |-- placeholder-api 3.1.0-beta.1+26.2
+	   \-- skyblock-api 4.3.2
+	        |-- hypixel-mod-api 1.0.2+build.1+mc26.1
+	        |    \-- net_hypixel_mod-api 1.0.2
+	        |-- meowdding-item-dfu 1.0.13
+	        \-- tech_thatgravyboat_repo-lib_repo-lib 4.1.14
+	- fabric-advancement-api-v1 1.0.1+38c7a2d55d
+	- fabric-api 0.166.2+26.3
+	- fabric-api-base 2.0.6+fcdff87f5d
+	- fabric-api-lookup-api-v1 2.0.24+3434d6d95d
+	- fabric-biome-api-v1 20.2.0+423307765d
+	- fabric-block-api-v1 3.1.0+0ae6f9115d
+	- fabric-block-getter-api-v2 2.0.9+3434d6d95d
+	- fabric-client-gametest-api-v1 6.0.12+131f8d475d
+	- fabric-command-api-v2 3.1.2+fcdff87f5d
+	- fabric-content-registries-v0 15.0.7+74ed1ea55d
+	- fabric-convention-tags-v2 4.10.5+187b64905d
+	- fabric-crash-report-info-v1 1.0.7+fcdff87f5d
+	- fabric-creative-tab-api-v1 5.0.22+fcdff87f5d
+	- fabric-data-attachment-api-v1 2.2.35+af2d4d095d
+	- fabric-data-generation-api-v1 27.4.3+187b64905d
+	- fabric-debug-api-v1 1.0.5+5af7744b5d
+	- fabric-dimensions-v1 5.1.20+5af7744b5d
+	- fabric-entity-events-v1 6.0.4+3434d6d95d
+	- fabric-events-interaction-v0 5.3.10+b9b88df45d
+	- fabric-game-rule-api-v1 4.0.10+3434d6d95d
+	- fabric-gametest-api-v1 4.0.36+3434d6d95d
+	- fabric-item-api-v1 14.8.1+8f511c9f5d
+	- fabric-key-mapping-api-v1 2.0.8+3434d6d95d
+	- fabric-language-kotlin 1.14.4+kotlin.2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-reflect 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib-jdk7 2.5.0
+	   |-- org_jetbrains_kotlin_kotlin-stdlib-jdk8 2.5.0
+	   |-- org_jetbrains_kotlinx_atomicfu-jvm 0.33.0
+	   |-- org_jetbrains_kotlinx_kotlinx-coroutines-core-jvm 1.11.0
+	   |-- org_jetbrains_kotlinx_kotlinx-coroutines-jdk8 1.11.0
+	   |-- org_jetbrains_kotlinx_kotlinx-datetime-jvm 0.8.0
+	   |-- org_jetbrains_kotlinx_kotlinx-io-bytestring-jvm 0.9.3
+	   |-- org_jetbrains_kotlinx_kotlinx-io-core-jvm 0.9.3
+	   |-- org_jetbrains_kotlinx_kotlinx-serialization-cbor-jvm 1.13.0
+	   |-- org_jetbrains_kotlinx_kotlinx-serialization-core-jvm 1.13.0
+	   \-- org_jetbrains_kotlinx_kotlinx-serialization-json-jvm 1.13.0
+	- fabric-lifecycle-events-v1 4.1.9+ffef5f675d
+	- fabric-loot-api-v3 4.0.9+4068fd645d
+	- fabric-menu-api-v1 2.0.31+ed66f0a35d
+	- fabric-message-api-v1 7.1.0+3e5b46335d
+	- fabric-model-loading-api-v1 8.1.1+54bb04825d
+	- fabric-networking-api-v1 6.4.1+c58129785d
+	- fabric-object-builder-api-v1 24.1.13+e2f63d3e5d
+	- fabric-particles-v1 5.0.28+3434d6d95d
+	- fabric-permission-api-v1 1.0.8+fcdff87f5d
+	- fabric-recipe-api-v1 10.0.12+b9b88df45d
+	- fabric-registry-sync-v0 8.0.5+1ca9f6365d
+	- fabric-renderer-api-v1 17.0.19+79385d0b5d
+	- fabric-renderer-indigo 9.1.27+b9d63e335d
+	- fabric-rendering-fluids-v1 6.0.6+3434d6d95d
+	- fabric-rendering-v1 27.3.1+28694c565d
+	- fabric-resource-conditions-api-v1 6.2.1+fd3b1d565d
+	- fabric-resource-loader-v0 3.3.27+4fc5413f5d
+	- fabric-resource-loader-v1 3.1.0+5af7744b5d
+	- fabric-screen-api-v1 5.2.4+48607d035d
+	- fabric-serialization-api-v1 2.0.8+bb0d41e65d
+	- fabric-sound-api-v1 2.0.7+3434d6d95d
+	- fabric-tag-api-v1 2.1.11+fcdff87f5d
+	- fabric-transfer-api-v1 8.0.27+c8357e785d
+	- fabric-transitive-access-wideners-v1 8.1.17+e2f63d3e5d
+	- fabricloader 0.20.1
+	- java 25
+	- minecraft 26.3
+	- mixinextras 0.5.5
+	- vanity 0.23.0+26.3
+	- vanity-test 1.0.0
+[03:23:48] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[03:23:49] [main/WARN] (FabricLoader/Mixin) Error loading class: com/wildfire/client/render/GenderArmorLayer (java.lang.ClassNotFoundException: com/wildfire/client/render/GenderArmorLayer)
+[03:23:50] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[03:23:51] [Datafixer Bootstrap #0/INFO] (Minecraft) 307 Datafixer optimizations took 527 milliseconds
+[03:23:56] [Render thread/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[03:23:56] [Render thread/INFO] (Minecraft) Setting user: Player0
+[03:23:57] [Render thread/INFO] (SkyBlockAPI) Couldn't load Election data from storage, requesting data instead.
+[03:23:57] [Scheduling-Thread-0/INFO] (SkyBlockAPI) Requesting Election Data from Hypixel API
+[03:23:58] [Render thread/INFO] (Repo-Lib) Initializing with version 1_21_5
+[03:23:58] [Render thread/INFO] (Catharsis) Catharsis client initialized!
+[03:23:59] [ForkJoinPool.commonPool-worker-1/INFO] (Repo-Lib) Unable to read shas.json from local cache!
+[03:23:59] [Render thread/INFO] (PackConfigHandler) No existing config found
+[03:23:59] [Render thread/INFO] (Catharsis) Loading repo on branch main
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.DryFoliageColorReloadListener
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SmithingTransformRecipeBuilder
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.packs.PackSelectionModel$EntryBase
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.CameraEntityRenderState
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.crafting.RecipeMap
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.chunk.RenderSectionRegion
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.LevelChunkSection$1BlockCounter
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.configuration.ServerboundSelectKnownPacks
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.players.PlayerList
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.BrewingRecipeBuilder
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.Swim
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.data.models.ModelProvider
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.WorldBorderRenderState
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.Hud
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.worldselection.WorldOpenFlows
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.MultiPlayerGameMode
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.particle.BlockMarker
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.advancements.AdvancementsScreen
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.EntityRenderDispatcher
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.sprite.MaterialBaker
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.RegistryDataCollector$ContentsCollector
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.EntityRenderer
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.loot.LootPool
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.GuiGraphicsExtractor
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.blaze3d.platform.Window
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.ServerLoginPacketListenerImpl
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.renderpearl.api.pipeline.RenderPipeline
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.particle.ParticleResources
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.sounds.SoundInstance
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ServerLevel$EntityCallbacks
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.KnownPacksManager
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.loot.LootTable$Builder
+[03:23:59] [ForkJoinPool.commonPool-worker-3/WARN] (Catharsis) Requested unknown file index.json from remote repo! Version=null, Force Backup=false
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.GpuWarnlistManager
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.EntityRenderers
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.CompoundContainer
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.tags.TagAppender$1
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.packs.PathPackResources
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.PacketEncoder
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.components.toasts.AdvancementToast
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SimpleCookingRecipeBuilder
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.LevelEventHandler
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.layers.CustomHeadLayer
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.blaze3d.platform.InputConstants
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.ShapedRecipeBuilder
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.packs.TransferableSelectionList$PackEntry
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.LevelRenderState
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.commands.CommandSourceStack
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.Options$3
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.state.EntityRenderState$LeashState
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.renderpearl.api.pipeline.RenderPipeline$Snippet
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.Gui
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.TagValueOutput
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.core.component.DataComponentInitializers$1
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.MouseHandler
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.enchantment.EnchantmentHelper
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.ModelManager
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.GiveGiftToHero
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.blaze3d.platform.SDLEventHandler
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.LightmapRenderState
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.ShaderManager
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.fabricmc.fabric.impl.attachment.GlobalAttachmentsImpl
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.GameRenderer
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.advancements.AdvancementTabType
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.resources.ResourceManagerRegistryLoadTask
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.language.LanguageManager
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.sounds.SoundManager
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.advancements.AdvancementTab
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.registries.RegistryPatchGenerator
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientLevel$EntityCallbacks
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.model.BlockStateModelWrapper
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.HashCache$ProviderCache
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.Options
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.biome.Climate$Sampler
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.LevelChunkSection
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.SubmitNodeStorage
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.ServerFunctionLibrary
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.data.BlockDataAccessor
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.packs.PackSelectionScreen$1
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SmithingTrimRecipeBuilder
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.TagValueInput
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientChunkCache
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientChunkCache$Storage
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.chat.ChatListener
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.fog.FogData
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.PlayerAdvancements
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.language.ClientLanguage
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.text2speech.Narrator
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.GameRuleCommand
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.tags.TagLoader
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.KeyMapping$Category
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.advancements.Advancement$Builder
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.item.ItemStackRenderState
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.DebugConfigCommand
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.loot.LootPool$Builder
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.chunk.RenderRegionCache
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.dedicated.DedicatedServer
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.tags.TagAppender
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.blockentity.BlockEntityRenderers
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.feature.FeatureRenderDispatcher
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.BiomeColors
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.WaypointStyleManager
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.DataPackCommand
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.BackupConfirmScreen
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.packs.PackSelectionModel
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.BundlePacket
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.SavedDataStorage
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.PlayerRenderState$ItemActivationRenderState
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.HelpCommand
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.SplashManager
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.RegistryDataCollector
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.item.crafting.RecipeManager
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.tags.TagEntry
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.FluidRenderer
+[03:23:59] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.tags.TagsProvider
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.levelgen.WorldDimensions
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ServerEntity
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.MapRenderState$MapDecorationRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.Main
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.util.debug.ServerDebugSubscribers
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.components.SubtitleOverlay
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.storage.SerializableChunkData
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.sounds.SimpleSoundInstance
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.LivingEntityRenderer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.attribute.EnvironmentAttributeSystem
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.packs.repository.PackDetector
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.gui.PanoramaRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.data.models.ModelProvider$BlockStateGeneratorCollector
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.model.HumanoidModel
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.blaze3d.platform.NativeImage
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.BuiltInBlockModels
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.font.FontManager
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.MovingBlockRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.worldselection.CreateWorldScreen
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.EnderDragonRenderer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.DeltaTracker$DefaultValue
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.advancements.AdvancementWidget
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.commands.execution.tasks.BuildContexts
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.HashCache
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.PlayerChunkSender
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.WindowRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.ServerGamePacketListenerImpl
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.syncher.SynchedEntityData$DataItem
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.extract.LevelExtractor
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.status.ChunkStatusTasks
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.render.GuiRenderer$Draw
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.particle.TerrainParticle
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.renderpearl.backend.opengl.GlCommandEncoder
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.DataProvider
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.rendertype.RenderType
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.packs.repository.Pack$Metadata
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientAdvancements
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.core.MappedRegistry$3
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.config.SynchronizeRegistriesTask
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.core.MappedRegistry$2
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.state.EntityRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.chat.GuiMessage
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.tags.BlockItemTagAppender
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.registries.RegistriesDatapackGenerator
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.BlockBreakingRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.layers.CapeLayer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.sprite.AtlasManager
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.ModelBakery$BakingResult
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.HumanoidMobRenderer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.GrassColorReloadListener
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.commands.execution.CommandQueueEntry
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.LevelRenderer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.CloudRenderer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.RecipeProvider$1
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.gametest.framework.GameTestServer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.core.RegistrySynchronization
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen$RuleList
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.OptionsRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.ConnectScreen
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.SubmitNodeCollection
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SpecialRecipeBuilder
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.GameRuleCommand$1
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.player.FirstPersonHandsAndItems
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.BundlerInfo
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.ReloadableServerRegistries
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.dispatch.multipart.MultiPartModel$SharedBakedState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.feature.ItemFeatureRenderer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ChunkHolder
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientSuggestionProvider
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.EquipmentClientInfo$Layer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ChunkMap
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.GameRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.StagedVertexBuffer$Draw
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.PacketDecoder
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.storage.ValueInput
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.ShapelessRecipeBuilder
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.CustomCraftingRecipeBuilder
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.core.MappedRegistry$TagSet$2
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.sounds.AbstractSoundInstance
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.tags.TagFile
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.HangingSignEditScreen
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientRecipeContainer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.debug.DebugOptionsScreen$OptionList
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.packs.resources.SimpleReloadInstance
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.texture.TextureManager
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.PlayerRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.texture.SpriteLoader$Preparations
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.BlockModelRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ChunkMap$TrackedEntity
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.pathfinder.PathfindingContext
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.entity.PersistentEntitySectionManager
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.FoliageColorReloadListener
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.brigadier.tree.CommandNode
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.model.geom.ModelLayers
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.MapRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.particle.ParticleEngine
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.debug.DebugRenderer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.SkyRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.blaze3d.platform.ClipboardManager
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.SingleItemRecipeBuilder
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.texture.TextureAtlas
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.texture.SpriteContents$AnimationState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.FluidStateModelSet
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.CameraRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.packs.repository.Pack
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.WeatherRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.packs.repository.FolderRepositorySource$FolderPackDetector
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.data.EntityDataAccessor
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.network.ServerHandshakePacketListenerImpl
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.SkinManager$1
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.render.GuiRenderer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.BlockModelLighter
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.pathfinder.WalkNodeEvaluator
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.data.recipes.TransmuteRecipeBuilder
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.chunk.ImposterProtoChunk
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.player.AvatarRenderer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.level.ParticlesRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.model.geom.ModelPart
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.ModelBlockRenderer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.components.ChatComponent
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.ModelBakery
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.commands.Commands
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.KeyboardHandler
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.renderpearl.api.pipeline.RenderPipeline$Builder
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.debug.DebugOptionsScreen$OptionEntry
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.state.gui.GuiRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.EquipmentAssetManager
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.item.ItemModelResolver
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.util.ParticleUtils
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.level.levelgen.RandomState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.SignEditScreen
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.worldselection.AbstractGameRulesScreen$RuleList$1
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.ReloadableServerResources
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.model.geom.LayerDefinitions
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.chunk.SectionCompiler
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.tags.TagBuilder
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.screens.inventory.ContainerScreen
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.data.models.ModelProvider$ItemInfoCollector
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.packs.resources.MultiPackResourceManager
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.sounds.SoundEngine
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.cuboid.CuboidModel
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.multiplayer.ClientDebugSubscriber
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.dedicated.ServerWatchdog
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.state.LivingEntityRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.item.ItemStackRenderState$LayerRenderState
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.OrderedSubmitNodeCollector
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.model.SimpleModelWrapper
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.dispatch.WeightedVariants
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.gui.components.CycleButton
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.world.entity.ai.behavior.WorkAtComposter
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.resources.palette.PalettedTextureManager
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.resources.RegistryLoadTask$PendingRegistration
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.commands.EnchantCommand
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.game.ClientboundSetCursorItemPacket
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.dedicated.DedicatedServerProperties
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.level.ServerPlayerGameMode
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.server.WorldLoader
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.BlockStateModelSet
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.color.block.BlockColors
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class com.mojang.brigadier.context.ContextChain
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.codec.IdDispatchCodec
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.client.renderer.block.dispatch.BlockStateModelPart
+[03:24:00] [Render thread/INFO] (FabricLoader/Mixin/audit) Force-loading class net.minecraft.network.protocol.login.ClientboundCustomQueryPacket
+[03:24:00] [Render thread/INFO] (FabricModAPI) Debug mode is enabled!
+[03:24:00] [Render thread/INFO] (FabricModAPI) Registered clientbound packet with identifier 'hypixel:hello'
+[03:24:00] [Render thread/INFO] (FabricModAPI) Registered clientbound packet with identifier 'hypixel:player_info'
+[03:24:00] [Render thread/INFO] (FabricModAPI) Registered clientbound packet with identifier 'hyevent:location'
+[03:24:00] [Render thread/INFO] (FabricModAPI) Registered clientbound packet with identifier 'hypixel:party_info'
+[03:24:00] [Render thread/INFO] (FabricModAPI) Registered clientbound packet with identifier 'hypixel:ping'
+[03:24:00] [Render thread/INFO] (FabricModAPI) Registered serverbound packet with identifier 'hypixel:player_info'
+[03:24:00] [Render thread/INFO] (FabricModAPI) Registered serverbound packet with identifier 'hypixel:party_info'
+[03:24:00] [Render thread/INFO] (FabricModAPI) Registered serverbound packet with identifier 'hypixel:ping'
+[03:24:00] [Render thread/INFO] (FabricModAPI) Registered serverbound packet with identifier 'hypixel:register'
+[03:24:00] [Render thread/INFO] (Indigo) [Indigo] Registering Indigo renderer!
+[03:24:00] [Render thread/ERROR] (Minecraft) Illegal option value 0 for Anisotropic Filtering
+[03:24:00] [Render thread/INFO] (Minecraft) Backend library: LWJGL version 3.4.3-snapshot
+[03:24:00] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App name: Minecraft
+[03:24:00] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App version: 26.3
+[03:24:00] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: App ID: com.mojang.minecraft
+[03:24:00] [Render thread/INFO] (Minecraft) SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[03:24:02] [Render thread/ERROR] (Minecraft) Failed to create backend OpenGL
+
+com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
+	at knot//com.mojang.renderpearl.backend.opengl.GlDevice.<init>(GlDevice.java:83)
+	at knot//com.mojang.renderpearl.backend.opengl.GlBackend.createDevice(GlBackend.java:68)
+	at knot//net.minecraft.client.Minecraft.<init>(Minecraft.java:533)
+	at knot//net.minecraft.client.main.Main.main(Main.java:278)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[03:24:02] [Render thread/INFO] (Minecraft) Optional FeatureSet [AMD Buffer Marker] not supported
+[03:24:02] [Render thread/INFO] (Minecraft) Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[03:24:02] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [EXT MultiDraw]
+[03:24:02] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [Calibrated Timestamps]
+[03:24:02] [Render thread/INFO] (Minecraft) Enabling optional FeatureSet [Wireframe]
+[03:24:02] [Render thread/INFO] (Minecraft) Using graphics backend Vulkan, using drivers: 1.4.318 llvmpipe Mesa 25.2.8-0ubuntu0.24.04.5 (LLVM 20.1.2)
+[03:24:02] [Render thread/INFO] (Minecraft) Using graphics device: llvmpipe (LLVM 20.1.2, 256 bits) (0x10005)
+[03:24:02] [Render thread/INFO] (Minecraft) Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
+[03:24:02] [Render thread/INFO] (Minecraft) Created window using SDL video driver: x11
+[03:24:03] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[03:24:03] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, catharsis, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-language-kotlin, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, hypixel-mod-api, meowdding-item-dfu, placeholder-api, skyblock-api, vanity
+[03:24:03] [Worker-Main-1/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[03:24:03] [Worker-Main-3/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[03:24:03] [Worker-Main-1/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+[03:24:03] [Worker-Main-3/INFO] (Catharsis) <BlockReplacements> Loaded 1288 block states
+[03:24:04] [Render thread/INFO] (vanity) Vanity: loaded 2 custom particle(s) from /home/runner/work/vanity/vanity/build/run/clientGameTest/config/vanity/particles
+[03:24:04] [Render thread/INFO] (SkyBlockAPI) Found Mayor Paul and Minister Diana
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[03:24:06] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:274)
+	at knot//com.mojang.blaze3d.audio.Library.init(Library.java:149)
+	at knot//net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:121)
+	at knot//net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:110)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:122)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:41)
+	at knot//net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:59)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:173)
+	at knot//net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:147)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:127)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$270(Minecraft.java:967)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$270$271(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zgm000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[03:24:06] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[03:24:07] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[03:24:10] [Render thread/INFO] (Catharsis) Finished loading repo!
+[03:24:10] [Worker-Main-2/INFO] (Minecraft) Loaded 1866 advancements
+[03:24:10] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=854, height=480, presentMode=FIFO]]
+
+com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
+	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
+	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
+	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
+	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.queueLoadScreen(CreateWorldScreen.java:471)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.createNewWorld(CreateWorldScreen.java:514)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.lambda$openFresh$0(CreateWorldScreen.java:302)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.createWorldAndCleanup(CreateWorldScreen.java:504)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.lambda$onCreate$0(CreateWorldScreen.java:500)
+	at knot//net.minecraft.client.gui.screens.worldselection.WorldOpenFlows.confirmWorldCreation(WorldOpenFlows.java:249)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.onCreate(CreateWorldScreen.java:500)
+	at knot//net.minecraft.client.gui.screens.worldselection.CreateWorldScreen.lambda$init$0(CreateWorldScreen.java:435)
+	at knot//net.minecraft.client.gui.components.Button.onPress(Button.java:109)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.pressMatchingButton(ClientGameTestContextImpl.java:283)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.tryClickScreenButtonImpl(ClientGameTestContextImpl.java:256)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$clickScreenButton$0(ClientGameTestContextImpl.java:230)
+	at knot//net.fabricmc.fabric.impl.client.gametest.context.ClientGameTestContextImpl.lambda$runOnClient$0(ClientGameTestContextImpl.java:537)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.runTaskOnThisThread(ThreadingImpl.java:229)
+	at knot//net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.lambda$runTaskOnOtherThread$0(ThreadingImpl.java:210)
+	at knot//net.minecraft.client.Minecraft.postRunTasks(Minecraft.java:4808)
+	at knot//net.minecraft.client.Minecraft.handler$zgm000$fabric-client-gametest-api-v1$postRunTasksHook(Minecraft.java:4760)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$270(Minecraft.java:967)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$270$271(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zgm000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[03:24:10] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.GenericMessageScreen@29d880d2
+[03:24:11] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 67 new biomes in 1.213 ms
+[03:24:11] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 26.3
+[03:24:11] [Server thread/INFO] (Minecraft) Generating keypair
+[03:24:11] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[03:24:11] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[03:24:11] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[03:24:11] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:24:11] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:24:11] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:24:11] [Server thread/WARN] (TranslationConventionLogWarnings) 
+	Dev warning - Untranslated Item Tags detected. Please translate your item tags so other mods such as recipe viewers can properly display your tag's name.
+	The format desired is tag.item.<namespace>.<path> for the translation key with slashes in path turned into periods.
+	To disable this message, set this system property in your runs: `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=SILENCED`.
+	To see individual untranslated item tags found, set the system property to `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE`.
+	Default is `SHORT`.
+
+[03:24:11] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:11] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:12] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:12] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:12] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:12] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:12] [Server thread/INFO] (Minecraft) Loading 48 chunks for player spawn...
+[03:24:12] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[03:24:12] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:12] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[03:24:12] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:12] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:12] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:12] [Server thread/INFO] (Minecraft) Preparing spawn area: 16%
+[03:24:12] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:12] [Server thread/INFO] (Minecraft) Time elapsed: 1674 ms
+[03:24:13] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: null screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:13] [Server thread/INFO] (Minecraft) Player0[local:E:50dd6224] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[03:24:13] [Server thread/INFO] (Minecraft) System chat: Player0 joined the game
+[03:24:13] [Server thread/INFO] (Minecraft) Changing view distance to 5, from 10
+[03:24:13] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[03:24:13] [Render thread/WARN] (ClientCommandInternals) Ambiguity between arguments [catharsis, repo, branch, reset] and [catharsis, repo, branch, branch] with inputs: [reset]
+[03:24:13] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[03:24:13] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:13] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[03:24:13] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[03:24:13] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:13] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[03:24:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:14] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[03:24:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:14] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[03:24:14] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[03:24:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:14] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[03:24:14] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[03:24:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@31ba782b
+[03:24:14] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
+[03:24:14] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:noon
+[03:24:14] [Server thread/INFO] (Minecraft) System chat: Set the weather to clear
+[03:24:14] [Server thread/INFO] (Minecraft) System chat: Player0 has made the advancement [Suit Up]
+[03:24:14] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Iron Helmet]
+[03:24:14] [Server thread/INFO] (Minecraft) System chat: Player0 has made the advancement [Cover Me with Diamonds]
+[03:24:14] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Diamond Chestplate]
+[03:24:14] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Golden Leggings]
+[03:24:14] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Boots]
+[03:24:14] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set minecraft:overworld to time marker minecraft:noon]
+[03:24:14] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set the weather to clear]
+[03:24:14] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [Suit Up]
+[03:24:14] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Iron Helmet]]
+[03:24:14] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [Cover Me with Diamonds]
+[03:24:14] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Diamond Chestplate]]
+[03:24:14] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Golden Leggings]]
+[03:24:14] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Netherite Boots]]
+[03:24:14] [Render thread/INFO] (Minecraft) Loaded 15 advancements
+[03:24:15] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[03:24:15] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[03:24:15] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[03:24:15] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[03:24:16] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[03:24:16] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[03:24:18] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2316ms or 46 ticks behind
+[03:24:18] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[03:24:18] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[03:24:18] [Render thread/INFO] (vanity) Vanity: Catharsis found, its armor textures will follow your Vanity looks
+[03:24:19] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Diamond Chestplate]
+[03:24:19] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Diamond Chestplate]]
+[03:24:20] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[03:24:21] [ForkJoinPool.commonPool-worker-3/INFO] (SkyBlockAPI) saved election.json
+[03:24:22] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:24:22] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:24:22] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:24:22] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:24:23] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Diamond Chestplate]
+[03:24:23] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Diamond Chestplate]]
+[03:24:24] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, catharsis, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-language-kotlin, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, hypixel-mod-api, meowdding-item-dfu, placeholder-api, skyblock-api, vanity, file/vanity_test_pack
+[03:24:24] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:24:24] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:24:24] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:24:24] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:24:24] [Worker-Main-1/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[03:24:24] [Worker-Main-3/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[03:24:24] [Worker-Main-1/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+[03:24:24] [Worker-Main-3/INFO] (Catharsis) <BlockReplacements> Loaded 1288 block states
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[03:24:27] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:274)
+	at knot//com.mojang.blaze3d.audio.Library.init(Library.java:149)
+	at knot//net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:121)
+	at knot//net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:110)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:122)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:41)
+	at knot//net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:59)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:173)
+	at knot//net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:147)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:127)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$270(Minecraft.java:967)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$270$271(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zgm000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[03:24:27] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[03:24:27] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[03:24:30] [Render thread/INFO] (Minecraft) Loaded 17 advancements
+[03:24:32] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:24:32] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:24:32] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:24:32] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:24:33] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
+[03:24:33] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Survival Mode
+[03:24:33] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set Player0's game mode to Survival Mode]
+[03:24:35] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:24:35] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:24:35] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:24:35] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:24:36] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 3429ms or 68 ticks behind
+[03:24:37] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:24:37] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:24:37] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:24:37] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:24:41] [Server thread/INFO] (Minecraft) System chat: Clock minecraft:overworld is already at time marker minecraft:noon
+[03:24:41] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:midnight
+[03:24:41] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set minecraft:overworld to time marker minecraft:midnight]
+[03:24:42] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:noon
+[03:24:42] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set minecraft:overworld to time marker minecraft:noon]
+[03:24:49] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:24:49] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:24:49] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:24:49] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:24:52] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:24:52] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:24:52] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:24:52] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:24:56] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 4404ms or 88 ticks behind
+[03:24:57] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:24:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:24:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:24:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:25:02] [Server thread/INFO] (Minecraft) System chat: Applied 2.0 damage to Player0
+[03:25:02] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Applied 2.0 damage to Player0]
+[03:25:02] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Creative Mode
+[03:25:02] [Server thread/INFO] (Minecraft) System chat: Applied effect Instant Health to Player0
+[03:25:02] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Creative Mode
+[03:25:02] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set Player0's game mode to Creative Mode]
+[03:25:02] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Applied effect Instant Health to Player0]
+[03:25:05] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:25:05] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:25:05] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:25:05] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:25:06] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:midnight
+[03:25:06] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set minecraft:overworld to time marker minecraft:midnight]
+[03:25:08] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:25:08] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:25:08] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:25:08] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:25:10] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:noon
+[03:25:10] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Diamond Sword]
+[03:25:10] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Netherite Sword]
+[03:25:10] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set minecraft:overworld to time marker minecraft:noon]
+[03:25:10] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Diamond Sword]]
+[03:25:10] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Netherite Sword]]
+[03:25:10] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:25:10] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:25:10] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:25:10] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:25:12] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[03:25:12] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Air]]
+[03:25:13] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Hyperion]
+[03:25:13] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Hyperion]]
+[03:25:14] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:25:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:25:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:25:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:25:15] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Dark Claymore]
+[03:25:15] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Dark Claymore]]
+[03:25:16] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
+[03:25:16] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Survival Mode
+[03:25:16] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set Player0's game mode to Survival Mode]
+[03:25:16] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 5120ms or 102 ticks behind
+[03:25:17] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Creative Mode
+[03:25:17] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Creative Mode
+[03:25:17] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set Player0's game mode to Creative Mode]
+[03:25:17] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:25:17] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:25:17] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:25:17] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:25:21] [Render thread/INFO] (vanity) Vanity: loaded 2 custom armor(s) from /home/runner/work/vanity/vanity/build/run/clientGameTest/config/vanity/armors
+[03:25:22] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:25:22] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:25:22] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:25:22] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:25:24] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:midnight
+[03:25:24] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set minecraft:overworld to time marker minecraft:midnight]
+[03:25:24] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:noon
+[03:25:24] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set minecraft:overworld to time marker minecraft:noon]
+[03:25:24] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[03:25:24] [Server thread/INFO] (Minecraft) System chat: Summoned new Pig
+[03:25:24] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Summoned new Pig]
+[03:25:25] [Render thread/INFO] (Minecraft) Loaded 56 advancements
+[03:25:25] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[03:25:25] [Server thread/INFO] (Minecraft) System chat: Summoned new Pig
+[03:25:25] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Summoned new Pig]
+[03:25:26] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[03:25:26] [Server thread/INFO] (Minecraft) System chat: Summoned new Pig
+[03:25:26] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Summoned new Pig]
+[03:25:27] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[03:25:27] [Server thread/INFO] (Minecraft) System chat: Summoned new Pig
+[03:25:27] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Summoned new Pig]
+[03:25:27] [Render thread/INFO] (Minecraft) Loaded 59 advancements
+[03:25:28] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:25:28] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:25:28] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:25:28] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:25:30] [Server thread/INFO] (Minecraft) System chat: Clock minecraft:overworld is already at time marker minecraft:noon
+[03:25:30] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Diamond Sword]
+[03:25:30] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Diamond Sword]]
+[03:25:34] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[03:25:34] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Air]]
+[03:25:35] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 4184ms or 83 ticks behind
+[03:25:35] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 8.500000, -60.000000, 4.704371
+[03:25:35] [Render thread/INFO] (Minecraft) [System] [CHAT] [Player0: Teleported Player0 to 8.500000, -60.000000, 4.704371]
+[03:25:36] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, -60.000000, 4.704371
+[03:25:36] [Render thread/INFO] (Minecraft) [System] [CHAT] [Player0: Teleported Player0 to 0.500000, -60.000000, 4.704371]
+[03:25:39] [Server thread/INFO] (Minecraft) System chat: Showing new actionbar title for Player0
+[03:25:39] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Showing new actionbar title for Player0]
+[03:25:40] [Render thread/INFO] (Minecraft) [System] [CHAT] x
+[03:25:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Diamond Shovel]
+[03:25:40] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Diamond Shovel]]
+[03:25:40] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 8.500000, -60.000000, 4.704371
+[03:25:40] [Render thread/INFO] (Minecraft) [System] [CHAT] [Player0: Teleported Player0 to 8.500000, -60.000000, 4.704371]
+[03:25:40] [Server thread/INFO] (Minecraft) System chat: Teleported Player0 to 0.500000, -60.000000, 4.704371
+[03:25:40] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Air]
+[03:25:40] [Render thread/INFO] (Minecraft) [System] [CHAT] [Player0: Teleported Player0 to 0.500000, -60.000000, 4.704371]
+[03:25:40] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Air]]
+[03:25:40] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:25:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:25:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:25:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:25:43] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, catharsis, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-language-kotlin, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, hypixel-mod-api, meowdding-item-dfu, placeholder-api, skyblock-api, vanity, file/vanity_test_pack, file/vanity_skyblock_pack
+[03:25:43] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:25:43] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:25:43] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:25:43] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:25:43] [Worker-Main-2/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[03:25:43] [Worker-Main-1/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[03:25:43] [Worker-Main-2/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+[03:25:43] [Worker-Main-1/INFO] (Catharsis) <BlockReplacements> Loaded 1288 block states
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[03:25:46] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:274)
+	at knot//com.mojang.blaze3d.audio.Library.init(Library.java:149)
+	at knot//net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:121)
+	at knot//net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:110)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:122)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:41)
+	at knot//net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:59)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:173)
+	at knot//net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:147)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:127)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$270(Minecraft.java:967)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$270$271(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zgm000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[03:25:46] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[03:25:46] [Render thread/INFO] (vanity) Vanity: resource packs give 5 SkyBlock items their own armor textures
+[03:25:46] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[03:25:48] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[03:25:48] [Server thread/INFO] (Minecraft) System chat: Summoned new Armor Stand
+[03:25:48] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Armor Stand with [Chainmail Chestplate]
+[03:25:48] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Summoned new Armor Stand]
+[03:25:48] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Armor Stand with [Chainmail Chestplate]]
+[03:25:48] [Render thread/INFO] (Minecraft) Loaded 61 advancements
+[03:25:49] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Armor Stand with [Leather Tunic]
+[03:25:49] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Armor Stand with [Leather Tunic]]
+[03:25:50] [Server thread/INFO] (Minecraft) System chat: Set Player0's game mode to Survival Mode
+[03:25:50] [Render thread/INFO] (Minecraft) [System] [CHAT] Your game mode has been updated to Survival Mode
+[03:25:50] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Set Player0's game mode to Survival Mode]
+[03:25:50] [Render thread/INFO] (Minecraft) Loaded 62 advancements
+[03:25:50] [Server thread/INFO] (Minecraft) System chat: Killed Armor Stand
+[03:25:50] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, catharsis, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-language-kotlin, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, hypixel-mod-api, meowdding-item-dfu, placeholder-api, skyblock-api, vanity, file/vanity_test_pack, file/vanity_skyblock_pack, file/vanity_catharsis_pack
+[03:25:50] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Killed Armor Stand]
+[03:25:50] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:25:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:25:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:25:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:25:51] [Worker-Main-2/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[03:25:51] [Worker-Main-3/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[03:25:51] [Worker-Main-2/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+[03:25:51] [Worker-Main-3/INFO] (Catharsis) <BlockReplacements> Loaded 1288 block states
+[03:25:52] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2499ms or 49 ticks behind
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[03:25:53] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:274)
+	at knot//com.mojang.blaze3d.audio.Library.init(Library.java:149)
+	at knot//net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:121)
+	at knot//net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:110)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:122)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:41)
+	at knot//net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:59)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:173)
+	at knot//net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:147)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:127)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$270(Minecraft.java:967)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$270$271(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zgm000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[03:25:53] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[03:25:53] [Render thread/INFO] (vanity) Vanity: resource packs give 5 SkyBlock items their own armor textures
+[03:25:53] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[03:25:55] [Server thread/INFO] (Minecraft) System chat: No entity was found
+[03:25:57] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:25:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:25:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:25:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:26:00] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:26:00] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:26:00] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:26:00] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:26:01] [Server thread/INFO] (Minecraft) System chat: Removed 1 item(s) from player Player0
+[03:26:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Diamond Sword]
+[03:26:01] [Server thread/INFO] (Minecraft) System chat: Replaced 1 slot(s) on Player0 with [Stick]
+[03:26:01] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Removed 1 item(s) from player Player0]
+[03:26:01] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Diamond Sword]]
+[03:26:01] [Render thread/INFO] (Minecraft) [System] [CHAT] [Server: Replaced 1 slot(s) on Player0 with [Stick]]
+[03:26:01] [Render thread/INFO] (Minecraft) Loaded 70 advancements
+[03:26:06] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:26:06] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:26:06] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:26:06] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:26:10] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2939ms or 58 ticks behind
+[03:26:12] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:26:12] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:26:12] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:26:12] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:26:34] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:26:34] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:26:34] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:26:34] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:26:34] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, catharsis, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-language-kotlin, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, hypixel-mod-api, meowdding-item-dfu, placeholder-api, skyblock-api, vanity, server/00000000/7a1e5e3c-0000-4000-8000-000000000042, file/vanity_test_pack, file/vanity_skyblock_pack, file/vanity_catharsis_pack
+[03:26:34] [Worker-Main-2/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[03:26:34] [Worker-Main-3/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[03:26:35] [Worker-Main-3/INFO] (Catharsis) <BlockReplacements> Loaded 1288 block states
+[03:26:35] [Worker-Main-2/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[03:26:37] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:274)
+	at knot//com.mojang.blaze3d.audio.Library.init(Library.java:149)
+	at knot//net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:121)
+	at knot//net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:110)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:122)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:41)
+	at knot//net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:59)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:173)
+	at knot//net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:147)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:127)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$270(Minecraft.java:967)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$270$271(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zgm000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[03:26:37] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[03:26:37] [Render thread/INFO] (vanity) Vanity: resource packs give 5 SkyBlock items their own armor textures
+[03:26:37] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[03:26:40] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, catharsis, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-language-kotlin, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, hypixel-mod-api, meowdding-item-dfu, placeholder-api, skyblock-api, vanity, file/vanity_test_pack, file/vanity_skyblock_pack, file/vanity_catharsis_pack, server/00000000/7a1e5e3c-0000-4000-8000-000000000042
+[03:26:40] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:26:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:26:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:26:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:26:40] [Worker-Main-3/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[03:26:40] [Worker-Main-1/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[03:26:40] [Worker-Main-3/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+[03:26:40] [Worker-Main-1/INFO] (Catharsis) <BlockReplacements> Loaded 1288 block states
+[03:26:40] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2116ms or 42 ticks behind
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[03:26:41] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:274)
+	at knot//com.mojang.blaze3d.audio.Library.init(Library.java:149)
+	at knot//net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:121)
+	at knot//net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:110)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:122)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:41)
+	at knot//net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:59)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:173)
+	at knot//net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:147)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:127)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$270(Minecraft.java:967)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$270$271(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zgm000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[03:26:41] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[03:26:42] [Render thread/INFO] (vanity) Vanity: resource packs give 5 SkyBlock items their own armor textures
+[03:26:42] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[03:26:44] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, catharsis, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-language-kotlin, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, hypixel-mod-api, meowdding-item-dfu, placeholder-api, skyblock-api, vanity, file/vanity_test_pack, file/vanity_skyblock_pack, server/00000000/7a1e5e3c-0000-4000-8000-000000000042, file/vanity_catharsis_pack
+[03:26:44] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:26:44] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:26:44] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:26:44] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:26:44] [Worker-Main-1/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[03:26:44] [Worker-Main-2/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[03:26:44] [Worker-Main-1/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+[03:26:44] [Worker-Main-3/INFO] (Catharsis) <BlockReplacements> Loaded 1288 block states
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[03:26:46] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:274)
+	at knot//com.mojang.blaze3d.audio.Library.init(Library.java:149)
+	at knot//net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:121)
+	at knot//net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:110)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:122)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:41)
+	at knot//net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:59)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:173)
+	at knot//net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:147)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:127)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$270(Minecraft.java:967)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$270$271(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zgm000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[03:26:46] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[03:26:46] [Render thread/INFO] (vanity) Vanity: resource packs give 5 SkyBlock items their own armor textures
+[03:26:46] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[03:26:48] [Render thread/INFO] (Minecraft) [STDOUT]: [vanity-test] server pack order ok, top packs: [file/vanity_skyblock_pack, server/00000000/7a1e5e3c-0000-4000-8000-000000000042, file/vanity_catharsis_pack]
+[03:26:48] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, vanilla, catharsis, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-language-kotlin, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, hypixel-mod-api, meowdding-item-dfu, placeholder-api, skyblock-api, vanity, file/vanity_test_pack, file/vanity_skyblock_pack, file/vanity_catharsis_pack
+[03:26:49] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:26:49] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:26:49] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:26:49] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:26:49] [Worker-Main-1/INFO] (Minecraft) Found unifont_all_no_pua-17.0.01.hex, loading
+[03:26:49] [Worker-Main-2/INFO] (Minecraft) Found unifont_pua-17.0.01.hex, loading
+[03:26:49] [Worker-Main-1/INFO] (Minecraft) Found unifont_jp_patch-17.0.01.hex, loading
+[03:26:49] [Worker-Main-3/INFO] (Catharsis) <BlockReplacements> Loaded 1288 block states
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[03:26:50] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot//com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:274)
+	at knot//com.mojang.blaze3d.audio.Library.init(Library.java:149)
+	at knot//net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:121)
+	at knot//net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:110)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:122)
+	at knot//net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:41)
+	at knot//net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:15)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503)
+	at knot//net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:59)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:173)
+	at knot//net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:147)
+	at knot//net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:127)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1240)
+	at knot//net.minecraft.client.Minecraft.run$mixinextras$wrapped$270(Minecraft.java:967)
+	at knot//net.minecraft.client.Minecraft.mixinextras$bridge$run$mixinextras$wrapped$270$271(Minecraft.java)
+	at knot//net.minecraft.client.Minecraft.wrapMethod$zgm000$fabric-client-gametest-api-v1$onRun(Minecraft.java:4728)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[03:26:50] [Render thread/INFO] (Minecraft) Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[03:26:50] [Render thread/INFO] (vanity) Vanity: resource packs give 5 SkyBlock items their own armor textures
+[03:26:50] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[03:26:53] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[03:26:53] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:26:53] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:26:53] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:26:54] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[03:26:54] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[03:26:54] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[03:26:54] [Server thread/INFO] (Minecraft) Stopping server
+[03:26:54] [Server thread/INFO] (Minecraft) Saving players
+[03:26:54] [Server thread/INFO] (Minecraft) Saving worlds
+[03:26:54] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[03:26:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[03:26:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[03:26:55] [Render thread/INFO] (Minecraft) Stopping!
+[03:26:55] [Render thread/WARN] (Minecraft) Couldn't acquire next surface texture with config Optional[Configuration[width=1280, height=720, presentMode=FIFO]]
+
+com.mojang.renderpearl.api.device.SurfaceException: Failed to acquire image, swapchain out of date
+	at knot//com.mojang.renderpearl.backend.vulkan.VulkanGpuSurface.acquireNextTexture(VulkanGpuSurface.java:277)
+	at knot//com.mojang.renderpearl.frontend.FrontendGpuSurface.acquireNextTexture(FrontendGpuSurface.java:71)
+	at knot//net.minecraft.client.Minecraft.renderFrame(Minecraft.java:1330)
+	at knot//net.minecraft.client.Minecraft.setScreenAndShow(Minecraft.java:2321)
+	at knot//net.minecraft.client.Minecraft.disconnect(Minecraft.java:2271)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2220)
+	at knot//net.minecraft.client.Minecraft.disconnectWithProgressScreen(Minecraft.java:2216)
+	at knot//net.minecraft.client.Minecraft.exitWorldAndClose(Minecraft.java:1169)
+	at knot//net.minecraft.client.main.Main.main(Main.java:296)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/test-1798169001281.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/vanity/vanity/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m 42s
+10 actionable tasks: 9 executed, 1 up-to-date
+Configuration cache entry stored.
